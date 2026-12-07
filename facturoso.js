@@ -59,6 +59,27 @@
   if (framed) {
     root.classList.add("fct-framed");
     all("[data-fct-link]").forEach(function (a) { a.target = "_top"; });
+    // The frame does not scroll: the page around it does. The code that holds the frame (see "Dentro de otra web" in
+    // the README) listens for these two messages: how tall Facturoso is now, and where to take the visitor.
+    var tell = function (msg) { msg.facturoso = 1; window.parent.postMessage(msg, "*"); };
+    var tall = 0, measure = function () {
+      var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+      if (h !== tall) { tall = h; tell({ height: h }); }
+    };
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(document.body);
+    window.addEventListener("load", measure);
+    measure();
+    var goTo = function (el) { tell({ scroll: el ? Math.round(el.getBoundingClientRect().top) : 0 }); };
+    document.addEventListener("click", function (ev) {    // a link to a part of this same page
+      var a = ev.target.closest("a[href^='#']"), el = a && a.getAttribute("href").length > 1 &&
+                                                       document.getElementById(a.getAttribute("href").slice(1));
+      if (el) { ev.preventDefault(); goTo(el); }
+    });
+    window.addEventListener("load", function () {          // another Facturoso page: from its top, or its part
+      var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (el) goTo(el);
+      else if (document.referrer.indexOf(location.origin) === 0) goTo(null);
+    });
   }
   show("#fct-contact", cfg.contactUrl);
   show("#fct-manual", cfg.manualUrl);
