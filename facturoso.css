@@ -572,6 +572,11 @@
 .fct .fct-foot-nav a { color: var(--fct-ink-2); text-decoration: none; }
 .fct .fct-foot-nav a:hover { color: var(--fct-primary); }
 .fct-foot .fct-back { padding-left: 18px; border-left: 1px solid var(--fct-line-strong); }
+/* the same page in the other language; inside another site (framed) that site's own language switch does it */
+.fct .fct-lang { font-size: 14px; color: var(--fct-ink-2); text-decoration: none; white-space: nowrap; padding-left: 18px;
+  border-left: 1px solid var(--fct-line-strong); }
+.fct .fct-lang:hover { color: var(--fct-primary); }
+.fct-framed .fct-lang { display: none; }
 
 /* ---------------------------------------------------------------- appearing on scroll (only when the script runs) */
 .fct.fct-js .fct-reveal { opacity: 0; transform: translateY(18px);

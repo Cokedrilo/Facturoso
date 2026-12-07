@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice templates · Facturoso</title>
+<meta name="description" content="The 14 invoice designs that come with Facturoso and the editor to make your own: colours, fonts, logo, signature, language and what it shows.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Invoice templates · Facturoso">
+<meta property="og:description" content="Fourteen invoice designs to start with and an editor to make your own, without drawing a thing.">
+<link rel="icon" href="../img/favicon.png">
+<link rel="alternate" hreflang="es" href="../plantillas.html">
+<link rel="alternate" hreflang="en" href="templates.html">
+<link rel="stylesheet" href="../facturoso.css">
+<!-- Only needed while this is a page of its own; inside another site, that site's rules apply instead. -->
+<style>html { scroll-behavior: smooth; } body { margin: 0; }</style>
+<!-- The download, links, donations and where the suggestions go: all of it is filled in in ../config.js. -->
+<script src="../config.js"></script>
+<script src="../facturoso.js" defer></script>
+</head>
+<body>
+
+<!-- Everything lives inside .fct and every style is scoped to it, so this block can be pasted into another page. -->
+<div class="fct" id="facturoso">
+
+<header class="fct-top">
+  <div class="fct-wrap fct-top-in">
+    <a class="fct-back" href="../../" data-fct-link="softwareUrl"><span aria-hidden="true">←</span> <span class="fct-back-word">Software</span></a>
+    <a class="fct-brand" href="index.html"><img src="../img/icon.png" alt="" width="28" height="28"><span>FACTUROSO</span></a>
+    <nav class="fct-nav" aria-label="Pages">
+      <a href="index.html">The app</a>
+      <a href="templates.html" aria-current="page">Templates</a>
+      <a href="donate.html">Donations and ideas</a>
+    </nav>
+    <a class="fct-btn fct-btn-small" href="download.html">Download</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ the fourteen designs -->
+<section class="fct-page-head" id="templates">
+  <div class="fct-hero-grid" aria-hidden="true"></div>
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">Templates</p>
+    <h1>Fourteen designs to start with. Your own, whenever you like</h1>
+    <p class="fct-lead">Pick the one that feels most like you and use it as it is, or turn it into your own template.
+      They all work for invoices by the day or by the hour, with or without taxes, and over several pages.
+      Click any of them to see it in large.</p>
+
+    <div class="fct-gallery">
+      <figure class="fct-gallery-big">
+        <img id="fct-tpl-big" src="../img/en/tpl-moderna.png" width="440" height="622" alt="Modern template">
+        <figcaption><b id="fct-tpl-name">Modern</b><span id="fct-tpl-desc">A colour band with the title, and alternating rows.</span></figcaption>
+      </figure>
+      <div class="fct-thumbs" id="fct-thumbs" role="group" aria-label="Designs included">
+        <button type="button" data-tpl="clasica" data-desc="A traditional letterhead, with the title on the right."><img src="../img/en/tpl-clasica.png" width="440" height="622" loading="lazy" alt=""><span>Classic</span></button>
+        <button type="button" class="is-on" data-tpl="moderna" data-desc="A colour band with the title, and alternating rows."><img src="../img/en/tpl-moderna.png" width="440" height="622" loading="lazy" alt=""><span>Modern</span></button>
+        <button type="button" data-tpl="minimalista" data-desc="Black, with no frills."><img src="../img/en/tpl-minimalista.png" width="440" height="622" loading="lazy" alt=""><span>Minimal</span></button>
+        <button type="button" data-tpl="lateral" data-desc="A dark column with your details and your bank."><img src="../img/en/tpl-lateral.png" width="440" height="622" loading="lazy" alt=""><span>Sidebar</span></button>
+        <button type="button" data-tpl="elegante" data-desc="Centred, with a serif and a touch of gold."><img src="../img/en/tpl-elegante.png" width="440" height="622" loading="lazy" alt=""><span>Elegant</span></button>
+        <button type="button" data-tpl="corporativa" data-desc="Details in boxes and a gridded table."><img src="../img/en/tpl-corporativa.png" width="440" height="622" loading="lazy" alt=""><span>Corporate</span></button>
+        <button type="button" data-tpl="creativa" data-desc="Colourful shapes; the total in a pill."><img src="../img/en/tpl-creativa.png" width="440" height="622" loading="lazy" alt=""><span>Creative</span></button>
+        <button type="button" data-tpl="contraste" data-desc="The header in a big dark block."><img src="../img/en/tpl-contraste.png" width="440" height="622" loading="lazy" alt=""><span>Contrast</span></button>
+        <button type="button" data-tpl="suave" data-desc="Pastel cards and rounded corners."><img src="../img/en/tpl-suave.png" width="440" height="622" loading="lazy" alt=""><span>Soft</span></button>
+        <button type="button" data-tpl="bloque" data-desc="Title and details in a block of colour."><img src="../img/en/tpl-bloque.png" width="440" height="622" loading="lazy" alt=""><span>Block</span></button>
+        <button type="button" data-tpl="cinta" data-desc="Number, date and project on a ribbon."><img src="../img/en/tpl-cinta.png" width="440" height="622" loading="lazy" alt=""><span>Ribbon</span></button>
+        <button type="button" data-tpl="directa" data-desc="The amount due, first of all."><img src="../img/en/tpl-directa.png" width="440" height="622" loading="lazy" alt=""><span>Upfront</span></button>
+        <button type="button" data-tpl="compacta" data-desc="Small type, for long invoices."><img src="../img/en/tpl-compacta.png" width="440" height="622" loading="lazy" alt=""><span>Compact</span></button>
+        <button type="button" data-tpl="tecnica" data-desc="Typewriter type and a thin frame."><img src="../img/en/tpl-tecnica.png" width="440" height="622" loading="lazy" alt=""><span>Technical</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ template editor -->
+<section class="fct-section fct-soft" id="editor">
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">The template editor</p>
+    <h2>Your invoice, your way, without drawing a thing</h2>
+    <p class="fct-lead">The editor changes the design through options: you choose, and you see it straight away on a
+      sample invoice. And the PDF comes out exactly like that preview.</p>
+
+    <img class="fct-shot fct-editor-shot fct-reveal" src="../img/en/14-editor.png" width="1550" height="963" loading="lazy"
+         alt="The template editor: the sections and their options on the left; the sample invoice on the right.">
+
+    <ul class="fct-cols">
+      <li><b>Colours</b>Ten ready-made combinations, or your brand's colours.</li>
+      <li><b>Fonts</b>Any font on your computer; it's embedded in the PDF.</li>
+      <li><b>Logo and signature</b>Your logo in the header and your signature at the bottom.</li>
+      <li><b>What it shows</b>Tax ID, address, bank, project, columns: you decide.</li>
+      <li><b>Language and currency</b>Invoices in English or Spanish, with their own date and number format.</li>
+      <li><b>Your own words</b>Change any label and add notes or a footer.</li>
+    </ul>
+
+    <div class="fct-options">
+      <div class="fct-card fct-option" data-fct-option="header">
+        <h3>The header, seven ways</h3>
+        <div class="fct-option-pills" role="group" aria-label="Header style">
+          <button type="button" class="fct-pill" data-val="plain">Plain</button>
+          <button type="button" class="fct-pill is-on" data-val="band">Colour band</button>
+          <button type="button" class="fct-pill" data-val="split">Corner block</button>
+          <button type="button" class="fct-pill" data-val="sidebar">Side column</button>
+          <button type="button" class="fct-pill" data-val="centered">Centred</button>
+          <button type="button" class="fct-pill" data-val="shape">Shapes</button>
+          <button type="button" class="fct-pill" data-val="dark">Large block</button>
+        </div>
+        <div class="fct-option-view fct-option-view-header">
+          <img src="../img/en/op-header-band.png" width="1191" height="674" loading="lazy" alt="The same invoice with the chosen header.">
+        </div>
+      </div>
+      <div class="fct-card fct-option" data-fct-option="detail">
+        <h3>The detail, as fine as you like</h3>
+        <div class="fct-option-pills" role="group" aria-label="Table detail">
+          <button type="button" class="fct-pill is-on" data-val="weeks">By week</button>
+          <button type="button" class="fct-pill" data-val="days">By day</button>
+          <button type="button" class="fct-pill" data-val="months">By month</button>
+          <button type="button" class="fct-pill" data-val="single">A single line</button>
+        </div>
+        <div class="fct-option-view fct-option-view-detail">
+          <img src="../img/en/op-detail-weeks.png" width="1051" height="220" loading="lazy" alt="The invoice table with the chosen detail.">
+        </div>
+        <p class="fct-note">The same invoice, told by week, day by day, by month or in a single line.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ how they are kept -->
+<section class="fct-section" id="in-the-app">
+  <div class="fct-wrap fct-split fct-split-wide">
+    <img class="fct-shot fct-reveal" src="../img/en/13-plantillas.png" width="1650" height="1025" loading="lazy"
+         alt="Facturoso's Templates section: your own templates at the top, the included ones below and, on the right, the chosen one in large.">
+    <div class="fct-reveal">
+      <p class="fct-eyebrow">In the app</p>
+      <h2>Customise without worrying</h2>
+      <ul class="fct-facts">
+        <li><b>The original stays put</b>Changing an included design creates a copy of your own, with whatever name you give it.</li>
+        <li><b>One per profile</b>Each profile remembers its template, its logo and its signature.</li>
+        <li><b>It fits in one file</b>Export your template and open it on another computer, or pass it on to someone.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ the other pages -->
+<section class="fct-next">
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">Keep going</p>
+    <div class="fct-next-grid">
+      <a class="fct-next-card" href="index.html">
+        <span><b>The app</b><small>How it works, and a demo to try it out.</small></span><i aria-hidden="true">→</i>
+      </a>
+      <a class="fct-next-card" href="download.html">
+        <span><b>Download</b><small>It's free, for Windows and Mac. You decide whether to donate.</small></span><i aria-hidden="true">→</i>
+      </a>
+      <a class="fct-next-card" href="donate.html">
+        <span><b>Donations and ideas</b><small>Support the project or tell me what it's missing.</small></span><i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fct-foot">
+  <div class="fct-wrap fct-foot-in">
+    <img src="../img/cokedrilo.png" width="160" height="97" loading="lazy" alt="Cokedrilo">
+    <p>Facturoso · an app by Jorge Sarría</p>
+    <nav class="fct-foot-nav" aria-label="Pages, in the footer">
+      <a href="index.html">The app</a>
+      <a href="templates.html">Templates</a>
+      <a href="download.html">Download</a>
+      <a href="donate.html">Donations and ideas</a>
+    </nav>
+    <a class="fct-back" href="../../" data-fct-link="softwareUrl"><span aria-hidden="true">←</span> More software</a>
+    <a class="fct-lang" href="../plantillas.html" hreflang="es" lang="es">Español</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

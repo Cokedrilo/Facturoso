@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facturoso · Mark the days you work and get the invoice in one click</title>
+<meta name="description" content="Facturoso is a calendar for people who charge by the day or by the hour: you mark when and for whom you work, and the invoice comes out as a PDF, in your own design. Free, for Windows and Mac (Linux on the way), with no account and no internet needed.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Facturoso · The calendar that does your invoices">
+<meta property="og:description" content="Mark the days you work, pick the client and the period, and export the invoice as a PDF in your own design. Free, for Windows and Mac (Linux on the way), with no account and no internet needed.">
+<link rel="icon" href="../img/favicon.png">
+<link rel="alternate" hreflang="es" href="../index.html">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="stylesheet" href="../facturoso.css">
+<!-- Only needed while this is a page of its own; inside another site, that site's rules apply instead. -->
+<style>html { scroll-behavior: smooth; } body { margin: 0; }</style>
+<!-- The download, links, donations and where the suggestions go: all of it is filled in in ../config.js. -->
+<script src="../config.js"></script>
+<script src="../facturoso.js" defer></script>
+</head>
+<body>
+
+<!-- Everything lives inside .fct and every style is scoped to it, so this block can be pasted into another page. -->
+<div class="fct" id="facturoso">
+
+<header class="fct-top">
+  <div class="fct-wrap fct-top-in">
+    <a class="fct-back" href="../../" data-fct-link="softwareUrl"><span aria-hidden="true">←</span> <span class="fct-back-word">Software</span></a>
+    <a class="fct-brand" href="index.html"><img src="../img/icon.png" alt="" width="28" height="28"><span>FACTUROSO</span></a>
+    <nav class="fct-nav" aria-label="Pages">
+      <a href="index.html" aria-current="page">The app</a>
+      <a href="templates.html">Templates</a>
+      <a href="donate.html">Donations and ideas</a>
+    </nav>
+    <a class="fct-btn fct-btn-small" href="download.html">Download</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ hero -->
+<section class="fct-hero">
+  <div class="fct-hero-grid" aria-hidden="true"></div>
+  <div class="fct-wrap fct-hero-in">
+    <div class="fct-hero-text">
+      <p class="fct-eyebrow">For Windows and Mac · For anyone who charges by the day or by the hour</p>
+      <h1>Mark the days you work. Get the invoice <span class="fct-hl">in one click</span>.</h1>
+      <p class="fct-lead">Facturoso is a calendar that knows how to invoice. You mark which days you worked and for whom,
+        and it counts the weeks, works out the total and hands you the PDF ready to send, in your own design.</p>
+      <div class="fct-actions">
+        <a class="fct-btn" href="download.html">Download for free</a>
+        <a class="fct-btn fct-btn-ghost" href="#how">See how it works</a>
+      </div>
+      <ul class="fct-chips">
+        <li>Free download</li>
+        <li>Nothing to install</li>
+        <li>No account, no internet</li>
+        <li>In English and Spanish</li>
+        <li>Windows and Mac (Linux on the way)</li>
+      </ul>
+    </div>
+    <div class="fct-hero-art">
+      <img class="fct-shot fct-hero-shot" src="../img/en/01-calendario.png" width="1650" height="1025"
+           alt="The Facturoso window: the month's calendar with the days worked in green and, on the right, the panel to mark the day.">
+      <img class="fct-hero-invoice" src="../img/en/07-factura.png" width="827" height="1169" alt="A PDF invoice made with Facturoso.">
+      <img class="fct-hero-bear" src="../img/icon.png" width="256" height="256" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ the idea -->
+<section class="fct-idea">
+  <div class="fct-wrap">
+    <p class="fct-idea-text fct-reveal">If you charge by the day, writing the invoice isn't the hard part.
+      The hard part is remembering, at the end of the month, <b>which days they were</b>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ how it works -->
+<section class="fct-section" id="how">
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">How it works</p>
+    <h2>Three steps, and the first one is a click a day</h2>
+
+    <div class="fct-step fct-reveal">
+      <div class="fct-step-text">
+        <span class="fct-step-n fct-step-n-green" aria-hidden="true">1</span>
+        <h3><span class="fct-tag fct-tag-green">Mark</span> Each day, what you worked</h3>
+        <p>Click the day, pick the client and the amount: a full day, a half day, or however many hours it was.
+          Same all week? Drag across the calendar and mark it in one go.</p>
+        <ul class="fct-ticks">
+          <li>Green for a full day, yellow for a half day, red for a day off.</li>
+          <li>One day can be split between several clients.</li>
+          <li>Add a note, if you want to remember what you did.</li>
+        </ul>
+      </div>
+      <img class="fct-shot" src="../img/en/02-varios-dias.png" width="1650" height="1025" loading="lazy"
+           alt="Three days selected in the calendar, marked in one go for the same client.">
+    </div>
+
+    <div class="fct-step fct-step-flip fct-reveal">
+      <div class="fct-step-text">
+        <span class="fct-step-n fct-step-n-blue" aria-hidden="true">2</span>
+        <h3><span class="fct-tag fct-tag-blue">Choose</span> Who you're invoicing, and for which dates</h3>
+        <p>In the <b>Invoice</b> tab, pick the client and the period: this month, last month, what you're looking at,
+          or everything since the last invoice. The calendar highlights what's going in.</p>
+        <ul class="fct-ticks">
+          <li>You see the invoice number and the total before exporting.</li>
+          <li>It warns you if a day has already been invoiced.</li>
+        </ul>
+      </div>
+      <img class="fct-shot" src="../img/en/03-facturar.png" width="1650" height="1025" loading="lazy"
+           alt="The Invoice panel: client, dates, period shortcuts and the summary with the total.">
+    </div>
+
+    <div class="fct-step fct-reveal">
+      <div class="fct-step-text">
+        <span class="fct-step-n fct-step-n-yellow" aria-hidden="true">3</span>
+        <h3><span class="fct-tag fct-tag-yellow">Export</span> The PDF, ready to send</h3>
+        <p>One click on <b>Export PDF</b> and the invoice is saved in your folder, numbered and in your design.
+          Facturoso groups the days by week, multiplies by your rate and adds VAT and income tax withholding if the
+          client has them.</p>
+        <ul class="fct-ticks">
+          <li>No need for Word or any other program.</li>
+          <li>Numbering takes care of itself: 2026001, 2026002…</li>
+        </ul>
+      </div>
+      <div class="fct-paper-stage">
+        <img class="fct-paper" src="../img/en/07-factura.png" width="827" height="1169" loading="lazy"
+             alt="The finished invoice, with the days grouped by week and the total.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ the question at shutdown -->
+<section class="fct-night" id="reminder">
+  <div class="fct-wrap fct-night-in">
+    <div class="fct-night-text fct-reveal">
+      <p class="fct-eyebrow">So you don't forget</p>
+      <h2>It asks you, right as you shut down</h2>
+      <p class="fct-lead">You finish the day and shut down your computer. Facturoso holds the shutdown for a moment and
+        asks: <b>did you work today?</b> You answer, and the computer finishes shutting down.</p>
+      <ul class="fct-ticks">
+        <li>If you miss a day, it asks you about it the next day.</li>
+        <li>Only on the days of the week you choose.</li>
+        <li>It suggests the same client as last time.</li>
+        <li>You can switch it off whenever you like.</li>
+      </ul>
+    </div>
+    <figure class="fct-night-art fct-reveal">
+      <span class="fct-clock" aria-hidden="true">19:02 · Shutting down…</span>
+      <img src="../img/en/06-pregunta.png" width="600" height="446" loading="lazy"
+           alt="Facturoso's question at shutdown: “Did you work today?”, with the client, the amount and the buttons to answer.">
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ live demo -->
+<section class="fct-section fct-demo" id="demo">
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">Try it right here</p>
+    <h2>Mark a few days and watch the invoice write itself</h2>
+    <p class="fct-lead">This is what Facturoso does, in miniature. Pick a client and click a day to mark it;
+      click again for a half day, and once more to clear it. The invoice on the right is that client's.</p>
+
+    <div class="fct-demo-grid">
+      <div class="fct-card fct-demo-cal">
+        <p class="fct-sticker fct-sticker-try" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m9 9 4.5 11 1.7-4.6 4.6-1.7zM9 3.5v2.2M3.5 9h2.2M5 5l1.6 1.6M13 5l-1.6 1.6M5 13l1.6-1.6"/></svg>Click the days</p>
+        <div class="fct-cal-head">
+          <strong>November 2026</strong>
+          <div class="fct-clients" role="group" aria-label="Client being marked and invoiced">
+            <button type="button" class="fct-client is-on" data-fct-client="a" aria-pressed="true"><i></i>Company A</button>
+            <button type="button" class="fct-client" data-fct-client="b" aria-pressed="false"><i></i>Company B</button>
+          </div>
+        </div>
+        <div class="fct-cal" id="fct-cal" aria-label="Calendar for November 2026"></div>
+        <p class="fct-cal-sum" id="fct-cal-sum" aria-live="polite"></p>
+        <p class="fct-controls-for">Rate and taxes for <b id="fct-rate-who">Company A</b></p>
+        <div class="fct-controls">
+          <label class="fct-field">Day rate
+            <span class="fct-input">€ <input type="number" id="fct-rate" value="250" min="0" max="99999" step="10" inputmode="decimal"></span>
+          </label>
+          <label class="fct-check"><input type="checkbox" id="fct-iva" checked> VAT 21%</label>
+          <label class="fct-check"><input type="checkbox" id="fct-irpf" checked> Withholding 15%</label>
+        </div>
+        <div class="fct-controls">
+          <button type="button" class="fct-pill" data-fct-demo="workdays">Weekdays of the month</button>
+          <button type="button" class="fct-pill" data-fct-demo="clear">Clear</button>
+        </div>
+        <noscript><p class="fct-note">The demo needs JavaScript. Everything else on the page works without it.</p></noscript>
+      </div>
+
+      <div class="fct-demo-out">
+        <p class="fct-sticker fct-sticker-live" aria-hidden="true"><i></i>The invoice writes itself</p>
+        <div class="fct-sheet" id="fct-sheet" data-look="moderna">
+          <div class="fct-sheet-head">
+            <div class="fct-sheet-who"><b>First Last</b><span>Tax ID 00000000T · Madrid</span></div>
+            <div class="fct-sheet-title">INVOICE</div>
+          </div>
+          <div class="fct-sheet-meta">
+            <div><span>Bill to</span><b id="fct-inv-client">Company A</b></div>
+            <div><span>No.</span><b id="fct-inv-number">2026001</b></div>
+            <div><span>Date</span><b>November 30, 2026</b></div>
+          </div>
+          <div class="fct-sheet-subject" id="fct-inv-subject">Service A</div>
+          <table class="fct-sheet-table">
+            <thead><tr><th>Description</th><th>Quantity</th><th>Rate</th><th>Amount</th></tr></thead>
+            <tbody id="fct-rows"><tr class="fct-empty"><td colspan="4">Mark a day in the calendar.</td></tr></tbody>
+          </table>
+          <dl class="fct-sheet-totals" id="fct-totals"></dl>
+        </div>
+        <div class="fct-skin">
+          <div class="fct-skin-group" role="group" aria-label="Invoice design">
+            <button type="button" class="fct-pill" data-fct-look="clasica">Classic</button>
+            <button type="button" class="fct-pill is-on" data-fct-look="moderna">Modern</button>
+            <button type="button" class="fct-pill" data-fct-look="minimalista">Minimal</button>
+          </div>
+          <div class="fct-skin-group" role="group" aria-label="Invoice colour">
+            <button type="button" class="fct-dot is-on" data-fct-color="#1F4E79" style="--c:#1F4E79" aria-label="Navy"></button>
+            <button type="button" class="fct-dot" data-fct-color="#0F766E" style="--c:#0F766E" aria-label="Emerald"></button>
+            <button type="button" class="fct-dot" data-fct-color="#5B3FD9" style="--c:#5B3FD9" aria-label="Violet"></button>
+            <button type="button" class="fct-dot" data-fct-color="#B4532A" style="--c:#B4532A" aria-label="Terracotta"></button>
+            <button type="button" class="fct-dot" data-fct-color="#1F2937" style="--c:#1F2937" aria-label="Graphite"></button>
+          </div>
+        </div>
+        <p class="fct-note">In the real app you choose from 14 designs and change much more than the colour:
+          they're all in <a href="templates.html">Templates</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ templates: they have a page of their own -->
+<section class="fct-section fct-soft" id="templates">
+  <div class="fct-wrap fct-split">
+    <div class="fct-reveal">
+      <p class="fct-eyebrow">Templates</p>
+      <h2>Fourteen invoice designs, and an editor to make your own</h2>
+      <p class="fct-lead">Pick the one that feels most like you and change its colours, font, logo or what it shows.
+        They're all on their own page, along with the editor.</p>
+      <div class="fct-actions">
+        <a class="fct-btn" href="templates.html">See the templates&nbsp;<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <a class="fct-fan fct-reveal" href="templates.html" aria-label="See the invoice templates">
+      <img src="../img/en/tpl-elegante.png" width="440" height="622" loading="lazy" alt="">
+      <img src="../img/en/tpl-moderna.png" width="440" height="622" loading="lazy" alt="">
+      <img src="../img/en/tpl-creativa.png" width="440" height="622" loading="lazy" alt="">
+      <img src="../img/en/tpl-lateral.png" width="440" height="622" loading="lazy" alt="">
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================ everything else -->
+<section class="fct-section" id="features">
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">And also</p>
+    <h2>Small, but with everything you need</h2>
+
+    <div class="fct-features">
+      <article class="fct-feature fct-feature-wide fct-reveal">
+        <div>
+          <h3>Week, month and year</h3>
+          <p>Three views of the same calendar, with a summary of what you worked for each client. And a dark theme, in
+            whatever colour you give the app.</p>
+        </div>
+        <div class="fct-duo">
+          <img class="fct-shot" src="../img/en/10-anio.png" width="1650" height="1025" loading="lazy" alt="The year view, with all twelve months.">
+          <img class="fct-shot" src="../img/en/12-oscuro.png" width="1650" height="1025" loading="lazy" alt="Facturoso with the dark theme and another colour.">
+        </div>
+      </article>
+      <article class="fct-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>By the day or by the hour</h3>
+        <p>Each client with their own rate and way of charging. Half days count as half days.</p>
+      </article>
+      <article class="fct-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+        <h3>VAT and income tax withholding</h3>
+        <p>Whichever each client needs, set up for Spain's IVA and IRPF. Zero when they don't apply, as with clients abroad.</p>
+      </article>
+      <article class="fct-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.9c1.6.8 2.6 2.4 3 5.1"/></svg>
+        <h3>Several profiles</h3>
+        <p>Two or more people on the same computer, each with their own details, numbering and template.</p>
+      </article>
+      <article class="fct-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h17M3 15h17"/></svg>
+        <h3>Automatic numbering</h3>
+        <p>The year and a running number. If you've already sent invoices this year, you tell it where you're up to.</p>
+      </article>
+      <article class="fct-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v4H4zM6 10v9h12v-9M10 14h4"/></svg>
+        <h3>History</h3>
+        <p>Every invoice you've issued and what they add up to. Double-click to open any of them.</p>
+      </article>
+      <article class="fct-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+        <h3>Invoices in two languages</h3>
+        <p>In English or Spanish, with their own currency and date format. The app speaks both as well.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ privacy -->
+<section class="fct-section fct-soft fct-private" id="data">
+  <div class="fct-wrap fct-private-in">
+    <div class="fct-reveal">
+      <p class="fct-eyebrow">Your data</p>
+      <h2>What you invoice stays on your computer</h2>
+      <p class="fct-lead">Facturoso has no account, no cloud and no subscription, and it doesn't connect to the internet.
+        Everything is kept in a folder on your computer.</p>
+    </div>
+    <ul class="fct-facts fct-reveal">
+      <li><b>A backup every day</b>It saves one a day and keeps the last two weeks' worth.</li>
+      <li><b>Take it with you on a USB stick</b>Create a “datos” folder next to the app and everything travels inside it.</li>
+      <li><b>Nothing to install</b>Unzip, open, and it works. No need for Word or any other program.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ download: free, and it has a page of its own -->
+<section class="fct-section" id="download">
+  <div class="fct-wrap">
+    <div class="fct-buy">
+      <img class="fct-buy-bear" src="../img/icon.png" width="256" height="256" loading="lazy" alt="">
+      <div class="fct-buy-main">
+        <p class="fct-eyebrow">Get it</p>
+        <h2>Facturoso for Windows and Mac</h2>
+        <p class="fct-price"><span>Free</span><small>Before you download, I'll ask if you'd like to donate something.
+          If you put 0, you download it for free.</small></p>
+        <a class="fct-btn fct-btn-big" href="download.html">Download Facturoso</a>
+        <!-- shown by the script while config.js has no file to download -->
+        <p class="fct-note" data-fct-soon hidden>Not released yet: coming very soon.</p>
+        <p class="fct-note" id="fct-contact" hidden>Questions before you download? <a data-fct-link="contactUrl">Write to me</a>.</p>
+        <p class="fct-note">Got an idea, or something not working? Have a look at
+          <a href="donate.html">Donations and ideas</a>.</p>
+      </div>
+      <ul class="fct-ticks fct-buy-list">
+        <li>The full app, for Windows 10 and 11 and for Macs with Apple silicon.</li>
+        <li>The Linux version is on the way.</li>
+        <li>All 14 invoice designs and the template editor.</li>
+        <li>User guide in English and Spanish.</li>
+        <li>Works offline and with no account.</li>
+        <li>A download of about 45 MB, with no installer.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ questions -->
+<section class="fct-section fct-soft" id="questions">
+  <div class="fct-wrap fct-faq-in">
+    <div>
+      <p class="fct-eyebrow">Questions</p>
+      <h2>Before you download it</h2>
+      <p class="fct-lead" id="fct-manual" hidden>Want to see it all in detail? The <a data-fct-link="manualUrl">full user guide</a> is a PDF.</p>
+    </div>
+    <div class="fct-faq">
+      <details>
+        <summary>Who is Facturoso for?</summary>
+        <p>For self-employed people who charge a handful of clients by the day or by the hour: animation, illustration,
+          design, video, programming, translation, consulting… If your invoice says “so many days at so much”, it's for you.</p>
+      </details>
+      <details>
+        <summary>How much does it cost?</summary>
+        <p>Nothing: Facturoso is free. Before you download it, I'll ask if you'd like to make a donation; it's voluntary,
+          you choose the amount and, if you put 0, you download it all the same. The app is the same for everyone.</p>
+      </details>
+      <details>
+        <summary>Do I need the internet or an account?</summary>
+        <p>No. Facturoso works offline and doesn't ask for an account or any sign-up. Your data stays on your computer.</p>
+      </details>
+      <details>
+        <summary>Does it work on a Mac or on Linux?</summary>
+        <p>On a Mac, yes: there's a version for Macs with Apple silicon (M1 or later) and macOS 12 or newer. There's no
+          version for Intel Macs for now. The Linux version is on the way, and there's no version for phones.</p>
+      </details>
+      <details>
+        <summary>I charge by the hour, not by the day. Will it work for me?</summary>
+        <p>Yes. Each client is set up by the day or by the hour, with their own rate. You can have both kinds of client at once.</p>
+      </details>
+      <details>
+        <summary>Can I add my logo, my colours and my signature?</summary>
+        <p>Yes. You pick one of the 14 designs and adapt it with the editor: colours, fonts, logo, signature,
+          which details appear and in what words. It's all in <a href="templates.html">Templates</a>.</p>
+      </details>
+      <details>
+        <summary>Is it only for Spain?</summary>
+        <p>It was made in Spain, so it knows about Spanish VAT (IVA) and income tax withholding (IRPF), but each one is
+          set per client and can be zero. Each template has its own language (English or Spanish), currency and date and
+          number format, so you can have one for each kind of client.</p>
+      </details>
+      <details>
+        <summary>What if I get a day or an invoice wrong?</summary>
+        <p>You can always change the days. An invoice you've already exported can be corrected and exported again with
+          the same number; the previous file isn't deleted.</p>
+      </details>
+      <details>
+        <summary>What doesn't Facturoso do?</summary>
+        <p>It doesn't do your accounts or file your taxes, and it isn't meant for selling products or tracking expenses.
+          It does just one thing: turn the days or hours you work into proper invoices.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ the other pages -->
+<section class="fct-next">
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">Keep going</p>
+    <div class="fct-next-grid">
+      <a class="fct-next-card" href="templates.html">
+        <span><b>Templates</b><small>The fourteen invoice designs and the editor to make your own.</small></span><i aria-hidden="true">→</i>
+      </a>
+      <a class="fct-next-card" href="download.html">
+        <span><b>Download</b><small>It's free, for Windows and Mac. You decide whether to donate.</small></span><i aria-hidden="true">→</i>
+      </a>
+      <a class="fct-next-card" href="donate.html">
+        <span><b>Donations and ideas</b><small>Support the project or tell me what it's missing.</small></span><i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fct-foot">
+  <div class="fct-wrap fct-foot-in">
+    <img src="../img/cokedrilo.png" width="160" height="97" loading="lazy" alt="Cokedrilo">
+    <p>Facturoso · an app by Jorge Sarría</p>
+    <nav class="fct-foot-nav" aria-label="Pages, in the footer">
+      <a href="index.html">The app</a>
+      <a href="templates.html">Templates</a>
+      <a href="download.html">Download</a>
+      <a href="donate.html">Donations and ideas</a>
+    </nav>
+    <a class="fct-back" href="../../" data-fct-link="softwareUrl"><span aria-hidden="true">←</span> More software</a>
+    <a class="fct-lang" href="../index.html" hreflang="es" lang="es">Español</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

@@ -7,7 +7,17 @@
   var root = document.querySelector(".fct");
   if (!root) return;
   root.classList.add("fct-js");
-  var cfg = window.FACTUROSO || {};
+  // Two languages: the Spanish pages and the English ones (en/), told apart by <html lang>. t(es, en) gives the text
+  // of this page's language. In config.js, a key ending in "En" (softwareUrlEn, downloadNoteEn…) replaces its
+  // Spanish twin on the English pages, and so does "noteEn" in a donation way.
+  var EN = /^en\b/i.test(document.documentElement.lang || "");
+  function t(es, en) { return EN ? en : es; }
+  var conf = window.FACTUROSO || {}, cfg = {};
+  Object.keys(conf).forEach(function (k) { cfg[k] = conf[k]; });
+  if (EN) Object.keys(conf).forEach(function (k) {
+    var m = /^(.+)En$/.exec(k);
+    if (m && conf[k] !== undefined) cfg[m[1]] = conf[k];
+  });
 
   function one(sel, el) { return (el || root).querySelector(sel); }
   function all(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }
@@ -28,14 +38,15 @@
     box.className = "fct-embed";
     frame.src = way.embedUrl;
     frame.height = String(way.embedHeight || 712);
-    frame.title = "Donar con " + (way.name || "la plataforma de donaciones");
+    frame.title = t("Donar con ", "Donate with ") + (way.name || t("la plataforma de donaciones", "the donation platform"));
     box.appendChild(frame);
     p.className = "fct-note";
-    p.appendChild(document.createTextNode("¿No se ve el panel? "));
+    p.appendChild(document.createTextNode(t("¿No se ve el panel? ", "Can't see the panel? ")));
     a.href = way.url;
     a.target = "_blank";
     a.rel = "noopener";
-    a.textContent = "Dona en la página de " + (way.name || "donaciones");
+    a.textContent = t("Dona en la página de " + (way.name || "donaciones"),
+                      "Open " + (way.name || "the donation page") + " in a new tab");
     p.appendChild(a);
     p.appendChild(document.createTextNode("."));
     box.appendChild(p);
@@ -123,7 +134,7 @@
       a.className = "fct-btn fct-btn-big" + (i ? " fct-btn-ghost" : "");
       a.href = d.url;
       a.rel = "noopener";
-      a.textContent = d.name ? "Donar con " + d.name : "Hacer una donación";
+      a.textContent = d.name ? t("Donar con ", "Donate with ") + d.name : t("Hacer una donación", "Make a donation");
       if (d.embedUrl) {                                    // the panel opens here, in place of the buttons
         a.addEventListener("click", function (ev) {
           ev.preventDefault();
@@ -134,9 +145,10 @@
         });
       }
       box.appendChild(a);
-      if (d.note) {
+      var dNote = (EN && d.noteEn) || d.note;
+      if (dNote) {
         var small = document.createElement("small");
-        small.textContent = d.note;
+        small.textContent = dNote;
         box.appendChild(small);
       }
       donate.appendChild(box);
@@ -155,8 +167,9 @@
     var waysEl = one("#fct-get-ways"), go = one("#fct-get-go"), getNote = one("#fct-get-note");
     var amount = null, way = ways[0] || null;               // no amount until the visitor chooses one
 
-    var price = function (n) {                              // 5 -> "5 €", 2.5 -> "2,50 €"
-      return (n % 1 ? n.toFixed(2).replace(".", ",") : String(n)) + " " + cur;
+    var price = function (n) {                              // 5 -> "5 €", 2.5 -> "2,50 €"; in English "€5", "€2.50"
+      return EN ? cur + (n % 1 ? n.toFixed(2) : String(n))
+                : (n % 1 ? n.toFixed(2).replace(".", ",") : String(n)) + " " + cur;
     };
     var payUrl = function () {                              // the donation page, with the amount if the link takes it
       return (way.amountUrl || way.url).replace(/\{amount\}/g, encodeURIComponent(String(amount)));
@@ -174,8 +187,9 @@
       if (amount === null) {
         ["href", "target", "rel", "download"].forEach(function (name) { go.removeAttribute(name); });
         go.setAttribute("aria-disabled", "true");
-        go.textContent = "Elige una cantidad";
-        getNote.textContent = "Elige una cantidad para seguir. Con 0 lo descargas gratis.";
+        go.textContent = t("Elige una cantidad", "Choose an amount");
+        getNote.textContent = t("Elige una cantidad para seguir. Con 0 lo descargas gratis.",
+                                "Choose an amount to continue. With 0 you download it for free.");
         return;
       }
       go.removeAttribute("aria-disabled");
@@ -184,24 +198,29 @@
         go.removeAttribute("target");
         go.removeAttribute("rel");
         go.setAttribute("download", "");
-        go.textContent = "Donar " + price(amount) + " y descargar";
-        getNote.textContent = "La donación se hace aquí mismo, con " + (way.name || "la plataforma de donaciones") +
-                              ". La descarga empieza a la vez.";
+        go.textContent = t("Donar " + price(amount) + " y descargar", "Donate " + price(amount) + " and download");
+        getNote.textContent = t("La donación se hace aquí mismo, con " + (way.name || "la plataforma de donaciones") +
+                                ". La descarga empieza a la vez.",
+                                "You donate right here, with " + (way.name || "the donation platform") +
+                                ". The download starts at the same time.");
       } else if (paying) {
         go.href = payUrl();
         go.target = "_blank";
         go.rel = "noopener";
         go.removeAttribute("download");
-        go.textContent = "Donar " + price(amount) + " y descargar";
-        getNote.textContent = "La donación se completa en " + (way.name || "otra página") +
-                              ", que se abre en otra pestaña. La descarga empieza a la vez.";
+        go.textContent = t("Donar " + price(amount) + " y descargar", "Donate " + price(amount) + " and download");
+        getNote.textContent = t("La donación se completa en " + (way.name || "otra página") +
+                                ", que se abre en otra pestaña. La descarga empieza a la vez.",
+                                "You complete the donation on " + (way.name || "another page") +
+                                ", which opens in another tab. The download starts at the same time.");
       } else {
         go.href = file;
         go.removeAttribute("target");
         go.removeAttribute("rel");
         go.setAttribute("download", "");
-        go.textContent = "Descargar gratis";
-        getNote.textContent = "Sin registro y sin correo: la descarga empieza al momento.";
+        go.textContent = t("Descargar gratis", "Download for free");
+        getNote.textContent = t("Sin registro y sin correo: la descarga empieza al momento.",
+                                "No sign-up and no email: the download starts right away.");
       }
     };
 
@@ -213,17 +232,20 @@
       one("#fct-thanks-retry").hidden = false;
       if (paid && way.embedUrl) {
         var slot = one("#fct-thanks-embed");
-        title.textContent = "¡Gracias por apoyar Facturoso!";
-        one("#fct-thanks-text").textContent = "La descarga ya debería estar en marcha. Completa aquí tu donación de " +
-                                              price(amount) + ": escribe la cantidad en el panel y confírmala.";
+        title.textContent = t("¡Gracias por apoyar Facturoso!", "Thank you for supporting Facturoso!");
+        one("#fct-thanks-text").textContent = t("La descarga ya debería estar en marcha. Completa aquí tu donación de " +
+                                                price(amount) + ": escribe la cantidad en el panel y confírmala.",
+                                                "Your download should be under way. Complete your donation of " +
+                                                price(amount) + " here: type the amount in the panel and confirm it.");
         slot.textContent = "";
         slot.appendChild(embed(way));
         slot.hidden = false;
         one("#fct-thanks-later").hidden = true;
       } else if (paid) {
-        title.textContent = "¡Gracias por apoyar Facturoso!";
-        one("#fct-thanks-text").textContent = "La descarga ya debería estar en marcha.";
-        one("#fct-thanks-way").textContent = way.name || "la página de donaciones";
+        title.textContent = t("¡Gracias por apoyar Facturoso!", "Thank you for supporting Facturoso!");
+        one("#fct-thanks-text").textContent = t("La descarga ya debería estar en marcha.",
+                                                "Your download should be under way.");
+        one("#fct-thanks-way").textContent = way.name || t("la página de donaciones", "the donation page");
         one("#fct-thanks-amount").textContent = price(amount);
         one("#fct-thanks-pay-link").href = payUrl();
         one("#fct-thanks-pay").hidden = false;
@@ -243,7 +265,7 @@
       b.appendChild(big);
       if (!n) {
         var free = document.createElement("small");
-        free.textContent = "Gratis";
+        free.textContent = t("Gratis", "Free");
         b.appendChild(free);
       }
       amountsEl.appendChild(b);
@@ -251,14 +273,14 @@
     one("#fct-amount-cur").textContent = cur;
     if (ways.length > 1) {                                  // several ways of donating: the visitor picks one
       var withLabel = document.createElement("span");
-      withLabel.textContent = "Donar con";
+      withLabel.textContent = t("Donar con", "Donate with");
       waysEl.appendChild(withLabel);
       ways.forEach(function (d, i) {
         var b = document.createElement("button");
         b.type = "button";
         b.className = "fct-pill" + (i ? "" : " is-on");
         b.setAttribute("aria-pressed", i ? "false" : "true");
-        b.textContent = d.name || "Opción " + (i + 1);
+        b.textContent = d.name || t("Opción ", "Option ") + (i + 1);
         b.addEventListener("click", function () {
           way = d;
           all("button", waysEl).forEach(function (x) {
@@ -297,15 +319,16 @@
       refresh();
     } else if (file) {                                      // nowhere to donate yet: there is nothing to ask
       ask.hidden = true;
-      one("#fct-get-sub").textContent = "La descarga es gratuita y completa.";
+      one("#fct-get-sub").textContent = t("La descarga es gratuita y completa.", "The download is free and complete.");
       amount = 0;
       refresh();
     }                                                       // no file yet: it stays as written, "coming soon"
 
     // the file follows the system chosen; a system without a file is not offered here
     var notes = { win: cfg.downloadNote || "", mac: cfg.downloadNoteMac || "" };
-    var needs = { win: "Para Windows 10 y 11.",
-                  mac: "Para Mac con chip de Apple (M1 o posterior) y macOS 12 o más reciente." };
+    var needs = { win: t("Para Windows 10 y 11.", "For Windows 10 and 11."),
+                  mac: t("Para Mac con chip de Apple (M1 o posterior) y macOS 12 o más reciente.",
+                         "For Macs with Apple silicon (M1 or later) and macOS 12 or newer.") };
     var osPick = one("#fct-get-os"), fileNote = one("#fct-get-file");
     all("[data-fct-os-pick]", osPick).forEach(function (b) {
       b.hidden = !files[b.getAttribute("data-fct-os-pick")];
@@ -314,7 +337,7 @@
     osWatchers.push(function (k) {
       if (!files[k]) return;
       file = files[k];
-      if (!ways.length) one("#fct-get-title").textContent = "Facturoso para " + osNames[k];
+      if (!ways.length) one("#fct-get-title").textContent = t("Facturoso para ", "Facturoso for ") + osNames[k];
       fileNote.textContent = needs[k] + (notes[k] ? " " + notes[k] : "");
       fileNote.hidden = false;
       if (amount !== null) refresh();
@@ -330,39 +353,47 @@
     var mode = cfg.suggestionsUrl ? "post" : cfg.suggestionsEmail ? "mail" : "";
     if (mode) {
       one("fieldset", form).disabled = false;
-      note.textContent = mode === "mail" ? "Al enviar se abre tu programa de correo, con el mensaje ya escrito."
-                                         : "Solo se envía lo que escribas aquí.";
+      note.textContent = mode === "mail"
+        ? t("Al enviar se abre tu programa de correo, con el mensaje ya escrito.",
+            "Sending opens your email app with the message already written.")
+        : t("Solo se envía lo que escribas aquí.", "Only what you write here is sent.");
     }
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       if (!mode) return;
       var msg = text.value.trim();
-      if (!msg) { note.textContent = "Escribe primero tu mensaje."; text.focus(); return; }
+      if (!msg) { note.textContent = t("Escribe primero tu mensaje.", "Write your message first."); text.focus(); return; }
       var from = mail.value.trim();                         // required: there is no answering without it
       if (!from || !mail.checkValidity()) {
-        note.textContent = from ? "Revisa tu correo: no parece una dirección válida."
-                                : "Escribe tu correo para poder responderte.";
+        note.textContent = from ? t("Revisa tu correo: no parece una dirección válida.",
+                                    "Check your email: it doesn't look like a valid address.")
+                                : t("Escribe tu correo para poder responderte.", "Enter your email so I can reply.");
         mail.focus();
         return;
       }
-      var kind = (one("input[name=tipo]:checked", form) || {}).value || "Sugerencia";
+      var kind = (one("input[name=tipo]:checked", form) || {}).value || t("Sugerencia", "Suggestion");
+      var subject = t("Facturoso · ", "Facturoso (EN) · ") + kind;   // (EN): the answer goes in English
       if (mode === "mail") {
-        follow("mailto:" + cfg.suggestionsEmail + "?subject=" + encodeURIComponent("Facturoso · " + kind) +
-               "&body=" + encodeURIComponent(msg + "\n\nCorreo de contacto: " + from));
-        note.textContent = "Se ha abierto tu programa de correo. Si no ha pasado nada, escribe a " + cfg.suggestionsEmail + ".";
+        follow("mailto:" + cfg.suggestionsEmail + "?subject=" + encodeURIComponent(subject) +
+               "&body=" + encodeURIComponent(msg + "\n\n" + t("Correo de contacto: ", "Contact email: ") + from));
+        note.textContent = t("Se ha abierto tu programa de correo. Si no ha pasado nada, escribe a ",
+                             "Your email app should have opened. If nothing happened, write to ") + cfg.suggestionsEmail + ".";
         return;
       }
       send.disabled = true;
-      note.textContent = "Enviando…";
+      note.textContent = t("Enviando…", "Sending…");
       var data = new FormData(form);
-      data.append("_subject", "Facturoso · " + kind);         // the subject of the mail (Formspree and the like)
+      data.append("_subject", subject);                       // the subject of the mail (Formspree and the like)
       fetch(cfg.suggestionsUrl, { method: "POST", headers: { Accept: "application/json" }, body: data })
         .then(function (r) {
           if (!r.ok) throw new Error(r.status);
           form.reset();
-          note.textContent = "¡Gracias! Tu mensaje ha llegado.";
+          note.textContent = t("¡Gracias! Tu mensaje ha llegado.", "Thank you! Your message has arrived.");
         })
-        .catch(function () { note.textContent = "No se ha podido enviar. Inténtalo de nuevo dentro de un rato."; })
+        .catch(function () {
+          note.textContent = t("No se ha podido enviar. Inténtalo de nuevo dentro de un rato.",
+                               "It couldn't be sent. Please try again in a while.");
+        })
         .then(function () { send.disabled = false; });
     });
   }
@@ -400,7 +431,7 @@
       });
       var name = one("span", b).textContent, big = one("#fct-tpl-big");
       big.src = one("img", b).src;
-      big.alt = "Plantilla " + name;
+      big.alt = t("Plantilla " + name, name + " template");
       one("#fct-tpl-name").textContent = name;
       one("#fct-tpl-desc").textContent = b.getAttribute("data-desc");
     });
@@ -423,10 +454,12 @@
   var cal = one("#fct-cal");
   if (!cal) return;
   var YEAR = 2026, MONTH = 10;                              // November 2026, the month of the screenshots
-  var MONTH_NAME = "noviembre";
+  var MONTH_NAME = t("noviembre", "November");
   var CLIENTS = {                                           // each one with its own rate and taxes, as in the application
-    a: { name: "Empresa A", subject: "Servicio A", number: "2026001", rate: 250, iva: true, irpf: true },
-    b: { name: "Empresa B", subject: "Servicio B", number: "2026002", rate: 300, iva: true, irpf: true }
+    a: { name: t("Empresa A", "Company A"), subject: t("Servicio A", "Service A"), number: "2026001", rate: 250,
+         iva: true, irpf: true },
+    b: { name: t("Empresa B", "Company B"), subject: t("Servicio B", "Service B"), number: "2026002", rate: 300,
+         iva: true, irpf: true }
   };
   var current = "a";                                        // the client being marked and invoiced
   var days = {};                                            // day of the month -> { c: client, q: 1 (full day) or 0.5 }
@@ -443,16 +476,19 @@
 
   function round2(x) { return Math.round(x * 100) / 100; }
   function two(n) { return (n < 10 ? "0" : "") + n; }
-  function money(x) {                                       // 1234.5 -> "1.234,50 €"
+  function money(x) {                                       // 1234.5 -> "1.234,50 €"; in English "€1,234.50"
     var s = Math.abs(x).toFixed(2).split(".");
-    return (x < 0 ? "−" : "") + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + s[1] + " €";
+    return (x < 0 ? "−" : "") + (EN ? "€" + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + s[1]
+                                    : s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "," + s[1] + " €");
   }
-  function qty(q) {                                         // 1 -> "1 día", 4.5 -> "4,5 días"
-    return String(round2(q)).replace(".", ",") + (Math.abs(q - 1) < 1e-9 ? " día" : " días");
+  function qty(q) {                                         // 1 -> "1 día", 4.5 -> "4,5 días"; "1 day", "4.5 days"
+    var single = Math.abs(q - 1) < 1e-9;
+    return EN ? String(round2(q)) + (single ? " day" : " days")
+              : String(round2(q)).replace(".", ",") + (single ? " día" : " días");
   }
 
   function build() {
-    var html = "LMXJVSD".split("").map(function (c) { return '<span class="fct-cal-dow">' + c + "</span>"; }).join("");
+    var html = t("LMXJVSD", "MTWTFSS").split("").map(function (c) { return '<span class="fct-cal-dow">' + c + "</span>"; }).join("");
     for (var i = 0; i < lead; i++) html += "<span></span>";
     for (var d = 1; d <= count; d++) {
       html += '<button type="button" class="fct-day' + ((lead + d - 1) % 7 > 4 ? " is-weekend" : "") +
@@ -491,19 +527,22 @@
       else { b.removeAttribute("data-q"); b.removeAttribute("data-c"); }
       b.classList.toggle("is-other", !!e && e.c !== current);          // another client's day: it stays in the background
       one("small", b).textContent = e && e.q === 0.5 ? "½" : "";
-      b.setAttribute("aria-label", d + " de " + MONTH_NAME + ": " +
-                     (e ? (e.q === 1 ? "jornada completa" : "media jornada") + " para " + CLIENTS[e.c].name : "sin marcar"));
+      b.setAttribute("aria-label", t(d + " de " + MONTH_NAME, MONTH_NAME + " " + d) + ": " +
+                     (e ? (e.q === 1 ? t("jornada completa", "full day") : t("media jornada", "half day")) +
+                          t(" para ", " for ") + CLIENTS[e.c].name : t("sin marcar", "unmarked")));
     });
     var inv = invoice(current), base = inv.base;
     rowsEl.innerHTML = inv.lines.map(function (l) {
       var m = l.monday;
-      return "<tr><td>Semana del " + two(m.getDate()) + "/" + two(m.getMonth() + 1) + "/" + m.getFullYear() +
+      var dm = EN ? two(m.getMonth() + 1) + "/" + two(m.getDate()) : two(m.getDate()) + "/" + two(m.getMonth() + 1);
+      return "<tr><td>" + t("Semana del ", "Week of ") + dm + "/" + m.getFullYear() +
              "</td><td>" + qty(l.qty) + "</td><td>" + money(c.rate) + "</td><td>" + money(l.amount) + "</td></tr>";
-    }).join("") || '<tr class="fct-empty"><td colspan="4">Marca algún día para ' + c.name + ".</td></tr>";
+    }).join("") || '<tr class="fct-empty"><td colspan="4">' + t("Marca algún día para ", "Mark a day for ") + c.name +
+                   ".</td></tr>";
     var vat = c.iva ? round2(base * 0.21) : 0, withheld = c.irpf ? round2(base * 0.15) : 0;
-    var lines = [["Base imponible", money(base)]];
-    if (c.iva) lines.push(["IVA 21 %", money(vat)]);
-    if (c.irpf) lines.push(["Retención IRPF 15 %", money(-withheld)]);
+    var lines = [[t("Base imponible", "Subtotal"), money(base)]];
+    if (c.iva) lines.push([t("IVA 21 %", "VAT 21%"), money(vat)]);
+    if (c.irpf) lines.push([t("Retención IRPF 15 %", "Income tax withheld 15%"), money(-withheld)]);
     totalsEl.innerHTML = lines.map(function (l) { return "<dt>" + l[0] + "</dt><dd>" + l[1] + "</dd>"; }).join("") +
       '<dt class="fct-total">Total</dt><dd class="fct-total">' + money(round2(base + vat - withheld)) + "</dd>";
     totalsEl.classList.remove("is-bump");
@@ -513,7 +552,7 @@
       var x = id === current ? inv : invoice(id);
       return x.worked ? '<span><i data-c="' + id + '"></i><b>' + CLIENTS[id].name + "</b> · " + qty(x.worked) + " · " +
                         money(x.base) + "</span>" : "";
-    }).join("") || "Nada marcado este mes";
+    }).join("") || t("Nada marcado este mes", "Nothing marked this month");
   }
 
   function pick(id) {                                       // the client's own rate and taxes go to the controls
