@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descargar Facturoso · Gratis</title>
+<meta name="description" content="Descarga Facturoso gratis para Windows y Mac. Antes de descargar puedes hacer una donación voluntaria; si pones 0, lo descargas gratis.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Descargar Facturoso · Gratis">
+<meta property="og:description" content="Facturoso es gratis. Tú decides si donas algo antes de descargarlo.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="facturoso.css">
+<!-- Only needed while this is a page of its own; inside another site, that site's rules apply instead. -->
+<style>html { scroll-behavior: smooth; } body { margin: 0; }</style>
+<!-- The download, links, donations and where the suggestions go: all of it is filled in in config.js. -->
+<script src="config.js"></script>
+<script src="facturoso.js" defer></script>
+</head>
+<body>
+
+<!-- Everything lives inside .fct and every style is scoped to it, so this block can be pasted into another page. -->
+<div class="fct" id="facturoso">
+
+<header class="fct-top">
+  <div class="fct-wrap fct-top-in">
+    <a class="fct-back" href="../" data-fct-link="softwareUrl"><span aria-hidden="true">←</span> <span class="fct-back-word">Software</span></a>
+    <a class="fct-brand" href="index.html"><img src="img/icon.png" alt="" width="28" height="28"><span>FACTUROSO</span></a>
+    <nav class="fct-nav" aria-label="Páginas">
+      <a href="index.html">El programa</a>
+      <a href="plantillas.html">Plantillas</a>
+      <a href="donaciones.html">Donaciones y sugerencias</a>
+    </nav>
+    <a class="fct-btn fct-btn-small" href="#descarga" aria-current="page">Descargar</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ the question, and the thanks that take its place -->
+<section class="fct-page-head fct-get-head" id="descarga">
+  <div class="fct-hero-grid" aria-hidden="true"></div>
+
+  <!-- before the download: how much, if anything (the amounts and where the file is come from config.js) -->
+  <div class="fct-wrap fct-get-grid" id="fct-get-view">
+    <div class="fct-get-text">
+      <p class="fct-eyebrow">Descargar · Para Windows y Mac</p>
+      <h1>Descarga Facturoso. Es <span class="fct-hl">gratis</span>.</h1>
+      <p class="fct-lead">La descarga es gratuita y completa. Antes de empezar te pregunto si quieres donar algo:
+        pon la cantidad que quieras. Si pones 0, lo descargas gratis.</p>
+    </div>
+
+    <div class="fct-card fct-get" id="fct-get">
+      <img class="fct-get-bear" src="img/icon.png" width="256" height="256" alt="">
+      <h2 id="fct-get-title">¿Quieres donar algo antes de descargar?</h2>
+      <p class="fct-get-sub" id="fct-get-sub">Es voluntario, y el programa es el mismo para todo el mundo.</p>
+      <!-- which system: the script shows the ones config.js has a file for, the visitor's own one chosen -->
+      <div class="fct-os" role="group" aria-label="Para qué sistema" id="fct-get-os" hidden>
+        <button type="button" class="fct-pill" data-fct-os-pick="win" aria-pressed="false">Windows</button>
+        <button type="button" class="fct-pill" data-fct-os-pick="mac" aria-pressed="false">Mac</button>
+      </div>
+      <!-- switched on by the script when config.js says where the file is and how to donate -->
+      <fieldset id="fct-get-ask" disabled>
+        <legend class="fct-sr">Cantidad de la donación</legend>
+        <div class="fct-amounts" id="fct-amounts"></div>
+        <label class="fct-amount-other">Otra cantidad
+          <span class="fct-input"><input type="number" id="fct-amount-other" min="0" max="9999" step="1" inputmode="decimal" placeholder="0"> <i id="fct-amount-cur">€</i></span>
+        </label>
+        <div class="fct-get-ways" id="fct-get-ways" role="group" aria-label="Con qué hacer la donación" hidden></div>
+      </fieldset>
+      <a class="fct-btn fct-btn-big is-off" id="fct-get-go" aria-disabled="true">Disponible muy pronto</a>
+      <p class="fct-note" id="fct-get-note" aria-live="polite">Todavía no está publicada: estoy preparando el lanzamiento.</p>
+      <p class="fct-note" id="fct-get-file" hidden></p>
+      <noscript><p class="fct-note">La descarga necesita JavaScript.</p></noscript>
+    </div>
+
+    <ul class="fct-ticks fct-get-list">
+      <li>La aplicación completa, con los 14 diseños de factura y el editor de plantillas.</li>
+      <li>Para Windows 10 y 11: unos 45 MB, sin instalación. Descomprimes y abres.</li>
+      <li>Para Mac con chip de Apple (M1 o posterior) y macOS 12 o más reciente: unos 47 MB. Arrastras Facturoso
+        a Aplicaciones.</li>
+      <li>Sin cuenta ni registro: para descargar no hace falta dar el correo.</li>
+      <li>La versión para Linux está en camino.</li>
+    </ul>
+  </div>
+
+  <!-- once the download has started: the script fills it in and shows it in place of the question -->
+  <div class="fct-wrap fct-thanks" id="fct-thanks" hidden>
+    <img class="fct-thanks-bear" src="img/icon.png" width="256" height="256" alt="">
+    <div>
+      <p class="fct-eyebrow">Descarga en marcha</p>
+      <h1 id="fct-thanks-title" tabindex="-1">¡Gracias por descargar Facturoso!</h1>
+      <p class="fct-lead" id="fct-thanks-text">La descarga ya debería estar en marcha. Espero que te ahorre tiempo cada fin de mes.</p>
+      <p class="fct-lead" id="fct-thanks-pay" hidden>En otra pestaña se ha abierto <b id="fct-thanks-way">la página de donaciones</b>
+        para completar tu donación de <b id="fct-thanks-amount"></b>. ¿No se ha abierto?
+        <a id="fct-thanks-pay-link" target="_blank" rel="noopener">Ábrela desde aquí</a>.</p>
+      <!-- or the platform's own panel, right here (config.js "embedUrl"), loaded only after choosing to donate -->
+      <div class="fct-embed-slot" id="fct-thanks-embed" hidden></div>
+      <p class="fct-thanks-retry" id="fct-thanks-retry" hidden>¿No ha empezado la descarga? <a id="fct-thanks-link" download>Descárgalo desde aquí</a>.</p>
+      <div class="fct-actions">
+        <a class="fct-btn" href="#pasos">Primeros pasos</a>
+        <a class="fct-btn fct-btn-ghost" href="#problemas">¿Algún problema? Escríbeme</a>
+      </div>
+      <p class="fct-note" id="fct-thanks-later">Si más adelante quieres apoyar el proyecto, está todo en
+        <a href="donaciones.html">Donaciones y sugerencias</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ first steps -->
+<section class="fct-section" id="pasos">
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">Primeros pasos</p>
+    <h2>De la descarga a tu primera factura</h2>
+    <div class="fct-os fct-os-steps" role="group" aria-label="Pasos para" hidden>
+      <button type="button" class="fct-pill" data-fct-os-pick="win" aria-pressed="false">En Windows</button>
+      <button type="button" class="fct-pill" data-fct-os-pick="mac" aria-pressed="false">En Mac</button>
+    </div>
+    <p class="fct-os-label" data-fct-os="win">En Windows</p>
+    <ol class="fct-start" data-fct-os="win">
+      <li class="fct-reveal">
+        <span class="fct-step-n fct-step-n-green" aria-hidden="true">1</span>
+        <h3>Descomprime la carpeta</h3>
+        <p>Donde quieras: en Documentos, en el Escritorio o en un USB. No hay que instalar nada.</p>
+      </li>
+      <li class="fct-reveal">
+        <span class="fct-step-n fct-step-n-blue" aria-hidden="true">2</span>
+        <h3>Abre Facturoso.exe</h3>
+        <p>Está dentro de la carpeta. La primera vez te pide una carpeta: ahí se guardarán todas tus facturas.</p>
+      </li>
+      <li class="fct-reveal">
+        <span class="fct-step-n fct-step-n-yellow" aria-hidden="true">3</span>
+        <h3>Pon tus datos y tu primer cliente</h3>
+        <p>En <b>Perfil</b> van tus datos y en <b>Clientes</b>, a quién facturas y a cuánto. Después, un clic en cada día trabajado.</p>
+      </li>
+    </ol>
+    <p class="fct-os-label" data-fct-os="mac">En Mac</p>
+    <ol class="fct-start" data-fct-os="mac">
+      <li class="fct-reveal">
+        <span class="fct-step-n fct-step-n-green" aria-hidden="true">1</span>
+        <h3>Arrastra Facturoso a Aplicaciones</h3>
+        <p>Abre el archivo .dmg que has descargado y, en la ventana que aparece, arrastra Facturoso a la carpeta
+          Aplicaciones.</p>
+      </li>
+      <li class="fct-reveal">
+        <span class="fct-step-n fct-step-n-blue" aria-hidden="true">2</span>
+        <h3>Ábrelo desde Aplicaciones</h3>
+        <p>La primera vez macOS pide un paso más, que tienes aquí debajo. Después Facturoso te pide una carpeta: ahí se
+          guardarán todas tus facturas.</p>
+      </li>
+      <li class="fct-reveal">
+        <span class="fct-step-n fct-step-n-yellow" aria-hidden="true">3</span>
+        <h3>Pon tus datos y tu primer cliente</h3>
+        <p>En <b>Perfil</b> van tus datos y en <b>Clientes</b>, a quién facturas y a cuánto. Después, un clic en cada día trabajado.</p>
+      </li>
+    </ol>
+    <p class="fct-note fct-start-note">El manual va en la descarga, en PDF, y también se abre con el botón Ayuda del programa.</p>
+
+    <!-- the warning Windows shows the first time, because the program is new and has no digital signature -->
+    <div class="fct-card fct-smart fct-reveal" id="aviso-windows" data-fct-os="win">
+      <div>
+        <p class="fct-eyebrow">Al abrirlo por primera vez</p>
+        <h3>Si Windows muestra un aviso azul</h3>
+        <p>Puede aparecer el mensaje <b>«Windows protegió su PC»</b>. Sale con los programas nuevos que no llevan firma
+          digital, como este: Windows todavía no lo conoce. No quiere decir que haya encontrado nada malo.</p>
+        <ol class="fct-smart-steps">
+          <li>Pulsa <b>Más información</b>.</li>
+          <li>Pulsa <b>Ejecutar de todas formas</b>.</li>
+        </ol>
+        <p class="fct-note">Solo pasa la primera vez. Hazlo únicamente si has descargado Facturoso desde esta página.
+          ¿Te sale otro mensaje, o no aparece esa opción? <a href="#problemas">Escríbeme</a>.</p>
+      </div>
+      <!-- a sketch of that dialog, not a picture of it: the two places to click, numbered like the steps -->
+      <div class="fct-smart-art" aria-hidden="true">
+        <b>Windows protegió su PC</b>
+        <p>SmartScreen de Microsoft Defender impidió el inicio de una aplicación desconocida.</p>
+        <span class="fct-smart-link"><i>1</i><u>Más información</u></span>
+        <div class="fct-smart-btns"><span><i>2</i>Ejecutar de todas formas</span><span>No ejecutar</span></div>
+      </div>
+    </div>
+
+    <!-- the same on the Mac: Gatekeeper stops apps that are not notarized by Apple, until they are allowed once -->
+    <div class="fct-card fct-smart fct-reveal" id="aviso-mac" data-fct-os="mac">
+      <div>
+        <p class="fct-eyebrow">Al abrirlo por primera vez</p>
+        <h3>Si macOS dice que no puede abrir Facturoso</h3>
+        <p>Puede salir un aviso de que Apple no ha podido comprobar que Facturoso no tenga software malicioso. Sale con
+          los programas que no están registrados en Apple, como este. No quiere decir que haya encontrado nada malo.</p>
+        <ol class="fct-smart-steps">
+          <li>Cierra el aviso, sin mover Facturoso a la papelera.</li>
+          <li>Abre <b>Ajustes del Sistema</b>, entra en <b>Privacidad y seguridad</b> y baja hasta el apartado Seguridad.</li>
+          <li>Junto al mensaje sobre Facturoso, pulsa <b>Abrir igualmente</b> y confírmalo con tu contraseña.</li>
+        </ol>
+        <p class="fct-note">Solo pasa la primera vez. Hazlo únicamente si has descargado Facturoso desde esta página.
+          Esta versión es para Mac con chip de Apple: si tu Mac tiene procesador Intel, no se abrirá.
+          ¿Te sale otro mensaje? <a href="#problemas">Escríbeme</a>.</p>
+      </div>
+      <!-- a sketch of that settings pane, not a picture of it: where to click, numbered like the steps -->
+      <div class="fct-smart-art fct-mac-art" aria-hidden="true">
+        <span class="fct-smart-link"><i>2</i><b>Privacidad y seguridad</b></span>
+        <small>Seguridad</small>
+        <p>Se ha bloqueado «Facturoso» para proteger tu Mac.</p>
+        <div class="fct-smart-btns"><span><i>3</i>Abrir igualmente</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ if something goes wrong (where it goes is set in config.js) -->
+<section class="fct-section fct-soft" id="problemas">
+  <div class="fct-wrap fct-split fct-split-top">
+    <div class="fct-reveal">
+      <p class="fct-eyebrow">¿Algún problema?</p>
+      <h2>Si algo falla, cuéntamelo</h2>
+      <p class="fct-lead">Que la descarga no empiece, que el programa no se abra, que algo no funcione como esperabas…
+        Escríbeme desde aquí y lo miramos.</p>
+      <ul class="fct-facts">
+        <li><b>Qué ha pasado, paso a paso</b>Qué hiciste, qué esperabas que pasara y qué pasó en su lugar.</li>
+        <li><b>Tu sistema</b>Si es Windows 10 u 11, o qué versión de macOS tienes. Y si sale algún mensaje, cópialo tal cual.</li>
+        <li><b>También valen las ideas</b>Lo que eches de menos ayuda a decidir qué viene después.</li>
+      </ul>
+    </div>
+    <form class="fct-card fct-form fct-reveal" id="fct-suggest" novalidate>
+      <!-- switched on by the script when config.js says where the messages go -->
+      <fieldset disabled>
+        <legend class="fct-sr">Enviar un mensaje</legend>
+        <div class="fct-form-kind" role="radiogroup" aria-label="Tipo de mensaje">
+          <label><input type="radio" name="tipo" value="Un problema" checked><span>Un problema</span></label>
+          <label><input type="radio" name="tipo" value="Una idea"><span>Una idea</span></label>
+          <label><input type="radio" name="tipo" value="Otra cosa"><span>Otra cosa</span></label>
+        </div>
+        <label class="fct-form-field"><span>Tu mensaje</span>
+          <textarea name="mensaje" rows="7" maxlength="4000" required placeholder="He descargado Facturoso y…"></textarea>
+        </label>
+        <label class="fct-form-field"><span>Tu correo <small>(obligatorio, para poder responderte)</small></span>
+          <input type="email" name="email" autocomplete="email" required placeholder="nombre@ejemplo.com">
+        </label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+        <button type="submit" class="fct-btn">Enviar mensaje</button>
+      </fieldset>
+      <p class="fct-note" id="fct-suggest-note" aria-live="polite">El buzón de sugerencias se abre muy pronto.</p>
+      <noscript><p class="fct-note">El formulario necesita JavaScript.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================================ the other pages -->
+<section class="fct-next">
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">Sigue por aquí</p>
+    <div class="fct-next-grid">
+      <a class="fct-next-card" href="index.html">
+        <span><b>El programa</b><small>Cómo funciona, y una demostración para probarlo.</small></span><i aria-hidden="true">→</i>
+      </a>
+      <a class="fct-next-card" href="plantillas.html">
+        <span><b>Plantillas</b><small>Los catorce diseños de factura y el editor para hacer el tuyo.</small></span><i aria-hidden="true">→</i>
+      </a>
+      <a class="fct-next-card" href="donaciones.html">
+        <span><b>Donaciones y sugerencias</b><small>Apoya el proyecto o cuenta qué le falta.</small></span><i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fct-foot">
+  <div class="fct-wrap fct-foot-in">
+    <img src="img/cokedrilo.png" width="160" height="97" loading="lazy" alt="Cokedrilo">
+    <p>Facturoso · un programa de Jorge Sarría</p>
+    <nav class="fct-foot-nav" aria-label="Páginas, al pie">
+      <a href="index.html">El programa</a>
+      <a href="plantillas.html">Plantillas</a>
+      <a href="descargar.html">Descargar</a>
+      <a href="donaciones.html">Donaciones y sugerencias</a>
+    </nav>
+    <a class="fct-back" href="../" data-fct-link="softwareUrl"><span aria-hidden="true">←</span> Más software</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

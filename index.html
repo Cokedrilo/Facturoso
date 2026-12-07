@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facturoso · Apunta los días que trabajas y saca la factura en un clic</title>
+<meta name="description" content="Facturoso es un calendario para quien cobra por días o por horas: marcas cuándo y para quién trabajas y la factura sale en PDF, con tu diseño. Gratis, para Windows y Mac (Linux, en camino), sin cuenta y sin conexión.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Facturoso · El calendario que sabe facturar">
+<meta property="og:description" content="Marca los días que trabajas, elige cliente y periodo, y exporta la factura en PDF con tu diseño. Gratis, para Windows y Mac (Linux, en camino), sin cuenta y sin conexión.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="facturoso.css">
+<!-- Only needed while this is a page of its own; inside another site, that site's rules apply instead. -->
+<style>html { scroll-behavior: smooth; } body { margin: 0; }</style>
+<!-- The download, links, donations and where the suggestions go: all of it is filled in in config.js. -->
+<script src="config.js"></script>
+<script src="facturoso.js" defer></script>
+</head>
+<body>
+
+<!-- Everything lives inside .fct and every style is scoped to it, so this block can be pasted into another page. -->
+<div class="fct" id="facturoso">
+
+<header class="fct-top">
+  <div class="fct-wrap fct-top-in">
+    <a class="fct-back" href="../" data-fct-link="softwareUrl"><span aria-hidden="true">←</span> <span class="fct-back-word">Software</span></a>
+    <a class="fct-brand" href="index.html"><img src="img/icon.png" alt="" width="28" height="28"><span>FACTUROSO</span></a>
+    <nav class="fct-nav" aria-label="Páginas">
+      <a href="index.html" aria-current="page">El programa</a>
+      <a href="plantillas.html">Plantillas</a>
+      <a href="donaciones.html">Donaciones y sugerencias</a>
+    </nav>
+    <a class="fct-btn fct-btn-small" href="descargar.html">Descargar</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ hero -->
+<section class="fct-hero">
+  <div class="fct-hero-grid" aria-hidden="true"></div>
+  <div class="fct-wrap fct-hero-in">
+    <div class="fct-hero-text">
+      <p class="fct-eyebrow">Para Windows y Mac · Para quien cobra por días o por horas</p>
+      <h1>Apunta los días que trabajas. Saca la factura <span class="fct-hl">en un clic</span>.</h1>
+      <p class="fct-lead">Facturoso es un calendario que sabe facturar. Marcas qué días has trabajado y para quién, y él
+        cuenta las semanas, calcula el total y te deja el PDF listo para enviar, con tu diseño.</p>
+      <div class="fct-actions">
+        <a class="fct-btn" href="descargar.html">Descargar gratis</a>
+        <a class="fct-btn fct-btn-ghost" href="#como">Ver cómo funciona</a>
+      </div>
+      <ul class="fct-chips">
+        <li>Descarga gratuita</li>
+        <li>Sin instalación</li>
+        <li>Sin cuenta ni conexión</li>
+        <li>En español y en inglés</li>
+        <li>Windows y Mac (Linux, en camino)</li>
+      </ul>
+    </div>
+    <div class="fct-hero-art">
+      <img class="fct-shot fct-hero-shot" src="img/01-calendario.png" width="1650" height="1025"
+           alt="La ventana de Facturoso: el calendario del mes con los días trabajados en verde y, a la derecha, el panel para marcar el día.">
+      <img class="fct-hero-invoice" src="img/07-factura.png" width="827" height="1169" alt="Una factura en PDF hecha con Facturoso.">
+      <img class="fct-hero-bear" src="img/icon.png" width="256" height="256" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ the idea -->
+<section class="fct-idea">
+  <div class="fct-wrap">
+    <p class="fct-idea-text fct-reveal">Si cobras por jornadas, hacer la factura no es lo difícil.
+      Lo difícil es acordarse, a fin de mes, de <b>qué días fueron</b>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ how it works -->
+<section class="fct-section" id="como">
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">Cómo funciona</p>
+    <h2>Tres pasos, y el primero es un clic al día</h2>
+
+    <div class="fct-step fct-reveal">
+      <div class="fct-step-text">
+        <span class="fct-step-n fct-step-n-green" aria-hidden="true">1</span>
+        <h3><span class="fct-tag fct-tag-green">Marca</span> Cada día, lo que has trabajado</h3>
+        <p>Haz clic en el día, elige el cliente y la cantidad: un día entero, medio, o las horas que hayan sido.
+          ¿Toda la semana igual? Arrastra por el calendario y márcala de una vez.</p>
+        <ul class="fct-ticks">
+          <li>Verde, jornada completa; amarillo, media; rojo, no trabajado.</li>
+          <li>Un mismo día se puede repartir entre varios clientes.</li>
+          <li>Con una nota, si quieres recordar qué hiciste.</li>
+        </ul>
+      </div>
+      <img class="fct-shot" src="img/02-varios-dias.png" width="1650" height="1025" loading="lazy"
+           alt="Tres días seleccionados en el calendario, marcados de una vez para el mismo cliente.">
+    </div>
+
+    <div class="fct-step fct-step-flip fct-reveal">
+      <div class="fct-step-text">
+        <span class="fct-step-n fct-step-n-blue" aria-hidden="true">2</span>
+        <h3><span class="fct-tag fct-tag-blue">Elige</span> A quién facturas y qué fechas</h3>
+        <p>En la pestaña <b>Facturar</b>, escoge el cliente y el periodo: este mes, el anterior, lo que estás viendo
+          o todo lo que hay desde la última factura. El calendario resalta lo que va a entrar.</p>
+        <ul class="fct-ticks">
+          <li>Ves el número de factura y el total antes de exportar.</li>
+          <li>Si un día ya estaba facturado, te avisa.</li>
+        </ul>
+      </div>
+      <img class="fct-shot" src="img/03-facturar.png" width="1650" height="1025" loading="lazy"
+           alt="El panel Facturar: cliente, fechas, atajos de periodo y el resumen con el total.">
+    </div>
+
+    <div class="fct-step fct-reveal">
+      <div class="fct-step-text">
+        <span class="fct-step-n fct-step-n-yellow" aria-hidden="true">3</span>
+        <h3><span class="fct-tag fct-tag-yellow">Exporta</span> El PDF, listo para enviar</h3>
+        <p>Un clic en <b>Exportar PDF</b> y la factura queda guardada en tu carpeta, numerada y con tu diseño.
+          Facturoso agrupa los días por semanas, multiplica por tu tarifa y añade el IVA y la retención si el cliente los lleva.</p>
+        <ul class="fct-ticks">
+          <li>No necesita Word ni ningún otro programa.</li>
+          <li>La numeración sigue sola: 2026001, 2026002…</li>
+        </ul>
+      </div>
+      <div class="fct-paper-stage">
+        <img class="fct-paper" src="img/07-factura.png" width="827" height="1169" loading="lazy"
+             alt="La factura resultante, con los días agrupados por semanas y el total.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ the question at shutdown -->
+<section class="fct-night" id="aviso">
+  <div class="fct-wrap fct-night-in">
+    <div class="fct-night-text fct-reveal">
+      <p class="fct-eyebrow">Para que no se te olvide</p>
+      <h2>Te lo pregunta él, justo cuando apagas</h2>
+      <p class="fct-lead">Terminas el día y apagas el ordenador. Facturoso detiene el apagado un momento y pregunta:
+        <b>¿has trabajado hoy?</b> Respondes y el equipo termina de apagarse.</p>
+      <ul class="fct-ticks">
+        <li>Si un día se te pasa, te pregunta por él al día siguiente.</li>
+        <li>Solo los días de la semana que tú elijas.</li>
+        <li>Propone el mismo cliente que la última vez.</li>
+        <li>Se puede desactivar cuando quieras.</li>
+      </ul>
+    </div>
+    <figure class="fct-night-art fct-reveal">
+      <span class="fct-clock" aria-hidden="true">19:02 · Apagando…</span>
+      <img src="img/06-pregunta.png" width="600" height="448" loading="lazy"
+           alt="El aviso de Facturoso al apagar: «¿Has trabajado hoy?», con el cliente, la cantidad y los botones para responder.">
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ live demo -->
+<section class="fct-section fct-demo" id="demo">
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">Pruébalo aquí mismo</p>
+    <h2>Marca unos días y mira cómo se escribe la factura</h2>
+    <p class="fct-lead">Esto es lo que hace Facturoso, en pequeño. Elige un cliente y haz clic en un día para marcarlo;
+      con otro clic se queda en media jornada, y con otro más, vacío. La factura de la derecha es la de ese cliente.</p>
+
+    <div class="fct-demo-grid">
+      <div class="fct-card fct-demo-cal">
+        <p class="fct-sticker fct-sticker-try" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m9 9 4.5 11 1.7-4.6 4.6-1.7zM9 3.5v2.2M3.5 9h2.2M5 5l1.6 1.6M13 5l-1.6 1.6M5 13l1.6-1.6"/></svg>Haz clic en los días</p>
+        <div class="fct-cal-head">
+          <strong>Noviembre 2026</strong>
+          <div class="fct-clients" role="group" aria-label="Cliente que se marca y se factura">
+            <button type="button" class="fct-client is-on" data-fct-client="a" aria-pressed="true"><i></i>Empresa A</button>
+            <button type="button" class="fct-client" data-fct-client="b" aria-pressed="false"><i></i>Empresa B</button>
+          </div>
+        </div>
+        <div class="fct-cal" id="fct-cal" aria-label="Calendario de noviembre de 2026"></div>
+        <p class="fct-cal-sum" id="fct-cal-sum" aria-live="polite"></p>
+        <p class="fct-controls-for">Tarifa e impuestos de <b id="fct-rate-who">Empresa A</b></p>
+        <div class="fct-controls">
+          <label class="fct-field">Tarifa por día
+            <span class="fct-input"><input type="number" id="fct-rate" value="250" min="0" max="99999" step="10" inputmode="decimal"> €</span>
+          </label>
+          <label class="fct-check"><input type="checkbox" id="fct-iva" checked> IVA 21 %</label>
+          <label class="fct-check"><input type="checkbox" id="fct-irpf" checked> Retención IRPF 15 %</label>
+        </div>
+        <div class="fct-controls">
+          <button type="button" class="fct-pill" data-fct-demo="workdays">Laborables del mes</button>
+          <button type="button" class="fct-pill" data-fct-demo="clear">Vaciar</button>
+        </div>
+        <noscript><p class="fct-note">La demostración necesita JavaScript. Todo lo demás de la página funciona sin él.</p></noscript>
+      </div>
+
+      <div class="fct-demo-out">
+        <p class="fct-sticker fct-sticker-live" aria-hidden="true"><i></i>La factura se escribe sola</p>
+        <div class="fct-sheet" id="fct-sheet" data-look="moderna">
+          <div class="fct-sheet-head">
+            <div class="fct-sheet-who"><b>Nombre Apellido</b><span>NIF 00000000T · Madrid</span></div>
+            <div class="fct-sheet-title">FACTURA</div>
+          </div>
+          <div class="fct-sheet-meta">
+            <div><span>Facturar a</span><b id="fct-inv-client">Empresa A</b></div>
+            <div><span>Nº</span><b id="fct-inv-number">2026001</b></div>
+            <div><span>Fecha</span><b>30 de noviembre de 2026</b></div>
+          </div>
+          <div class="fct-sheet-subject" id="fct-inv-subject">Servicio A</div>
+          <table class="fct-sheet-table">
+            <thead><tr><th>Descripción</th><th>Cantidad</th><th>Precio</th><th>Importe</th></tr></thead>
+            <tbody id="fct-rows"><tr class="fct-empty"><td colspan="4">Marca algún día en el calendario.</td></tr></tbody>
+          </table>
+          <dl class="fct-sheet-totals" id="fct-totals"></dl>
+        </div>
+        <div class="fct-skin">
+          <div class="fct-skin-group" role="group" aria-label="Diseño de la factura">
+            <button type="button" class="fct-pill" data-fct-look="clasica">Clásica</button>
+            <button type="button" class="fct-pill is-on" data-fct-look="moderna">Moderna</button>
+            <button type="button" class="fct-pill" data-fct-look="minimalista">Minimalista</button>
+          </div>
+          <div class="fct-skin-group" role="group" aria-label="Color de la factura">
+            <button type="button" class="fct-dot is-on" data-fct-color="#1F4E79" style="--c:#1F4E79" aria-label="Marino"></button>
+            <button type="button" class="fct-dot" data-fct-color="#0F766E" style="--c:#0F766E" aria-label="Esmeralda"></button>
+            <button type="button" class="fct-dot" data-fct-color="#5B3FD9" style="--c:#5B3FD9" aria-label="Violeta"></button>
+            <button type="button" class="fct-dot" data-fct-color="#B4532A" style="--c:#B4532A" aria-label="Teja"></button>
+            <button type="button" class="fct-dot" data-fct-color="#1F2937" style="--c:#1F2937" aria-label="Grafito"></button>
+          </div>
+        </div>
+        <p class="fct-note">En el programa de verdad eliges entre 14 diseños y cambias mucho más que el color:
+          están todos en <a href="plantillas.html">Plantillas</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ templates: they have a page of their own -->
+<section class="fct-section fct-soft" id="plantillas">
+  <div class="fct-wrap fct-split">
+    <div class="fct-reveal">
+      <p class="fct-eyebrow">Plantillas</p>
+      <h2>Catorce diseños de factura, y un editor para hacer el tuyo</h2>
+      <p class="fct-lead">Elige el que más se parezca a ti y cámbiale los colores, la letra, el logo o lo que se muestra.
+        Están todos, con el editor, en su propia página.</p>
+      <div class="fct-actions">
+        <a class="fct-btn" href="plantillas.html">Ver las plantillas&nbsp;<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <a class="fct-fan fct-reveal" href="plantillas.html" aria-label="Ver las plantillas de factura">
+      <img src="img/tpl-elegante.png" width="440" height="622" loading="lazy" alt="">
+      <img src="img/tpl-moderna.png" width="440" height="622" loading="lazy" alt="">
+      <img src="img/tpl-creativa.png" width="440" height="622" loading="lazy" alt="">
+      <img src="img/tpl-lateral.png" width="440" height="622" loading="lazy" alt="">
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================ everything else -->
+<section class="fct-section" id="funciones">
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">Y además</p>
+    <h2>Pequeño, pero con todo lo que hace falta</h2>
+
+    <div class="fct-features">
+      <article class="fct-feature fct-feature-wide fct-reveal">
+        <div>
+          <h3>Semana, mes y año</h3>
+          <p>Tres vistas del mismo calendario, con el resumen de lo trabajado por cliente. Y un tema oscuro, con el color
+            que tú le pongas a la aplicación.</p>
+        </div>
+        <div class="fct-duo">
+          <img class="fct-shot" src="img/10-anio.png" width="1650" height="1025" loading="lazy" alt="La vista de año, con los doce meses.">
+          <img class="fct-shot" src="img/12-oscuro.png" width="1650" height="1025" loading="lazy" alt="Facturoso con el tema oscuro y otro color.">
+        </div>
+      </article>
+      <article class="fct-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Por días o por horas</h3>
+        <p>Cada cliente con su tarifa y su manera de cobrar. Las medias jornadas cuentan como medias.</p>
+      </article>
+      <article class="fct-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+        <h3>IVA y retención de IRPF</h3>
+        <p>Los que lleve cada cliente. A cero si no corresponden, como con clientes de fuera.</p>
+      </article>
+      <article class="fct-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.9c1.6.8 2.6 2.4 3 5.1"/></svg>
+        <h3>Varios perfiles</h3>
+        <p>Dos o más personas en el mismo ordenador, cada una con sus datos, su numeración y su plantilla.</p>
+      </article>
+      <article class="fct-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h17M3 15h17"/></svg>
+        <h3>Numeración automática</h3>
+        <p>El año y un número correlativo. Si ya llevas facturas este año, le dices por cuál vas.</p>
+      </article>
+      <article class="fct-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v4H4zM6 10v9h12v-9M10 14h4"/></svg>
+        <h3>Histórico</h3>
+        <p>Todas las facturas emitidas y lo que suman. Doble clic para abrir cualquiera.</p>
+      </article>
+      <article class="fct-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+        <h3>Facturas en dos idiomas</h3>
+        <p>En español o en inglés, con su moneda y su formato de fecha. La aplicación también habla los dos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ privacy -->
+<section class="fct-section fct-soft fct-private" id="datos">
+  <div class="fct-wrap fct-private-in">
+    <div class="fct-reveal">
+      <p class="fct-eyebrow">Tus datos</p>
+      <h2>Lo que facturas se queda en tu ordenador</h2>
+      <p class="fct-lead">Facturoso no tiene cuenta, ni nube, ni suscripción, y no se conecta a internet.
+        Todo se guarda en una carpeta de tu equipo.</p>
+    </div>
+    <ul class="fct-facts fct-reveal">
+      <li><b>Copia de seguridad diaria</b>Guarda una por día y conserva las de las dos últimas semanas.</li>
+      <li><b>Te lo llevas en un USB</b>Crea una carpeta «datos» junto al programa y viaja con todo dentro.</li>
+      <li><b>Sin instalar nada</b>Descomprimes, abres y funciona. No necesita Word ni ningún otro programa.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ download: free, and it has a page of its own -->
+<section class="fct-section" id="descarga">
+  <div class="fct-wrap">
+    <div class="fct-buy">
+      <img class="fct-buy-bear" src="img/icon.png" width="256" height="256" loading="lazy" alt="">
+      <div class="fct-buy-main">
+        <p class="fct-eyebrow">Descárgalo</p>
+        <h2>Facturoso para Windows y Mac</h2>
+        <p class="fct-price"><span>Gratis</span><small>Antes de descargar te pregunto si quieres donar algo.
+          Si pones 0, lo descargas gratis.</small></p>
+        <a class="fct-btn fct-btn-big" href="descargar.html">Descargar Facturoso</a>
+        <!-- shown by the script while config.js has no file to download -->
+        <p class="fct-note" data-fct-soon hidden>Todavía no está publicada: disponible muy pronto.</p>
+        <p class="fct-note" id="fct-contact" hidden>¿Dudas antes de descargar? <a data-fct-link="contactUrl">Escríbeme</a>.</p>
+        <p class="fct-note">¿Una idea, o algo que no va? Mira
+          <a href="donaciones.html">Donaciones y sugerencias</a>.</p>
+      </div>
+      <ul class="fct-ticks fct-buy-list">
+        <li>La aplicación completa, para Windows 10 y 11 y para Mac con chip de Apple.</li>
+        <li>La versión para Linux está en camino.</li>
+        <li>Los 14 diseños de factura y el editor de plantillas.</li>
+        <li>Manual de uso en español y en inglés.</li>
+        <li>Funciona sin conexión y sin cuenta.</li>
+        <li>Descarga de unos 45 MB, sin instalador.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ questions -->
+<section class="fct-section fct-soft" id="preguntas">
+  <div class="fct-wrap fct-faq-in">
+    <div>
+      <p class="fct-eyebrow">Preguntas</p>
+      <h2>Antes de descargarlo</h2>
+      <p class="fct-lead" id="fct-manual" hidden>¿Quieres verlo todo con detalle? El <a data-fct-link="manualUrl">manual completo</a> está en PDF.</p>
+    </div>
+    <div class="fct-faq">
+      <details>
+        <summary>¿Para quién es Facturoso?</summary>
+        <p>Para quien trabaja por cuenta propia y cobra por días o por horas a unos pocos clientes: animación, ilustración,
+          diseño, vídeo, programación, traducción, consultoría… Si tu factura es «tantos días a tanto», es para ti.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto cuesta?</summary>
+        <p>Nada: Facturoso es gratis. Antes de descargarlo te pregunto si quieres hacer una donación; es voluntaria,
+          la cantidad la pones tú y, si pones 0, lo descargas igual. El programa es el mismo para todo el mundo.</p>
+      </details>
+      <details>
+        <summary>¿Necesito internet o crear una cuenta?</summary>
+        <p>No. Facturoso funciona sin conexión y no pide cuenta ni registro. Tus datos se guardan en tu ordenador.</p>
+      </details>
+      <details>
+        <summary>¿Funciona en Mac o en Linux?</summary>
+        <p>En Mac, sí: hay versión para los Mac con chip de Apple (M1 o posterior) y macOS 12 o más reciente. Para los
+          Mac con procesador Intel no hay versión por ahora. La de Linux está en camino, y para el móvil no hay versión.</p>
+      </details>
+      <details>
+        <summary>Cobro por horas, no por días. ¿Me sirve?</summary>
+        <p>Sí. Cada cliente se configura por día o por hora, con su tarifa. Puedes tener clientes de los dos tipos a la vez.</p>
+      </details>
+      <details>
+        <summary>¿Puedo poner mi logo, mis colores y mi firma?</summary>
+        <p>Sí. Eliges uno de los 14 diseños y, con el editor, lo adaptas: colores, tipos de letra, logo, firma,
+          qué datos aparecen y con qué palabras. Está todo en <a href="plantillas.html">Plantillas</a>.</p>
+      </details>
+      <details>
+        <summary>Tengo clientes en otro país. ¿Puedo facturar en inglés?</summary>
+        <p>Sí. Cada plantilla tiene su idioma (español o inglés), su moneda y su formato de fecha y de cifras, así que puedes
+          tener una para cada tipo de cliente. El IVA y la retención se ponen por cliente, y pueden ir a cero.</p>
+      </details>
+      <details>
+        <summary>¿Y si me equivoco en un día o en una factura?</summary>
+        <p>Los días se pueden cambiar siempre. Una factura ya exportada se corrige y se vuelve a exportar con su mismo número;
+          el archivo anterior no se borra.</p>
+      </details>
+      <details>
+        <summary>¿Qué no hace Facturoso?</summary>
+        <p>No lleva la contabilidad ni presenta impuestos, y no está pensado para vender productos ni para apuntar gastos.
+          Hace una sola cosa: convertir los días o las horas que trabajas en facturas bien hechas.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ the other pages -->
+<section class="fct-next">
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">Sigue por aquí</p>
+    <div class="fct-next-grid">
+      <a class="fct-next-card" href="plantillas.html">
+        <span><b>Plantillas</b><small>Los catorce diseños de factura y el editor para hacer el tuyo.</small></span><i aria-hidden="true">→</i>
+      </a>
+      <a class="fct-next-card" href="descargar.html">
+        <span><b>Descargar</b><small>Es gratis, para Windows y Mac. Tú decides si donas algo.</small></span><i aria-hidden="true">→</i>
+      </a>
+      <a class="fct-next-card" href="donaciones.html">
+        <span><b>Donaciones y sugerencias</b><small>Apoya el proyecto o cuenta qué le falta.</small></span><i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fct-foot">
+  <div class="fct-wrap fct-foot-in">
+    <img src="img/cokedrilo.png" width="160" height="97" loading="lazy" alt="Cokedrilo">
+    <p>Facturoso · un programa de Jorge Sarría</p>
+    <nav class="fct-foot-nav" aria-label="Páginas, al pie">
+      <a href="index.html">El programa</a>
+      <a href="plantillas.html">Plantillas</a>
+      <a href="descargar.html">Descargar</a>
+      <a href="donaciones.html">Donaciones y sugerencias</a>
+    </nav>
+    <a class="fct-back" href="../" data-fct-link="softwareUrl"><span aria-hidden="true">←</span> Más software</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

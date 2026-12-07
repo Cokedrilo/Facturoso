@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donaciones y sugerencias · Facturoso</title>
+<meta name="description" content="Dos maneras de ayudar a Facturoso: una donación voluntaria o una sugerencia sobre lo que le falta.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Donaciones y sugerencias · Facturoso">
+<meta property="og:description" content="Apoya Facturoso con una donación voluntaria o cuenta qué le falta.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="facturoso.css">
+<!-- Only needed while this is a page of its own; inside another site, that site's rules apply instead. -->
+<style>html { scroll-behavior: smooth; } body { margin: 0; }</style>
+<!-- The download, links, donations and where the suggestions go: all of it is filled in in config.js. -->
+<script src="config.js"></script>
+<script src="facturoso.js" defer></script>
+</head>
+<body>
+
+<!-- Everything lives inside .fct and every style is scoped to it, so this block can be pasted into another page. -->
+<div class="fct" id="facturoso">
+
+<header class="fct-top">
+  <div class="fct-wrap fct-top-in">
+    <a class="fct-back" href="../" data-fct-link="softwareUrl"><span aria-hidden="true">←</span> <span class="fct-back-word">Software</span></a>
+    <a class="fct-brand" href="index.html"><img src="img/icon.png" alt="" width="28" height="28"><span>FACTUROSO</span></a>
+    <nav class="fct-nav" aria-label="Páginas">
+      <a href="index.html">El programa</a>
+      <a href="plantillas.html">Plantillas</a>
+      <a href="donaciones.html" aria-current="page">Donaciones y sugerencias</a>
+    </nav>
+    <a class="fct-btn fct-btn-small" href="descargar.html">Descargar</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ two ways of helping -->
+<section class="fct-page-head">
+  <div class="fct-hero-grid" aria-hidden="true"></div>
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">Donaciones y sugerencias</p>
+    <h1>Dos maneras de echarle una mano a <span class="fct-hl">Facturoso</span></h1>
+    <p class="fct-lead">Facturoso es un programa pequeño, independiente y gratuito. Si te ahorra tiempo cada mes, puedes apoyarlo
+      con una donación o, igual de útil, contando qué le falta.</p>
+    <div class="fct-actions">
+      <a class="fct-btn" href="#donar">Hacer una donación</a>
+      <a class="fct-btn fct-btn-ghost" href="#sugerencias">Enviar una sugerencia</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ donations (the ways are listed in config.js) -->
+<section class="fct-section fct-soft" id="donar">
+  <div class="fct-wrap fct-split">
+    <div class="fct-reveal">
+      <p class="fct-eyebrow">Donaciones</p>
+      <h2>Invita al oso a un café</h2>
+      <p class="fct-lead">Una donación es voluntaria y no desbloquea nada: el programa es gratis y el mismo para todo el mundo.
+        Es, sencillamente, una forma de dar las gracias y de que el proyecto siga adelante.</p>
+      <ul class="fct-ticks">
+        <li>La cantidad la decides tú.</li>
+        <li>Se convierte en tiempo para el programa: mejoras, correcciones y plantillas nuevas.</li>
+        <li>¿Prefieres no donar? Una sugerencia, o recomendárselo a alguien que cobre por días, ayuda igual.</li>
+      </ul>
+    </div>
+    <div class="fct-card fct-give fct-reveal">
+      <img class="fct-give-bear" src="img/icon.png" width="256" height="256" loading="lazy" alt="">
+      <h3>Apoya Facturoso</h3>
+      <div class="fct-donate" id="fct-donate">
+        <a class="fct-btn fct-btn-big is-off" aria-disabled="true">Donaciones, muy pronto</a>
+      </div>
+      <p class="fct-note" id="fct-donate-note">Todavía se está preparando la forma de recibirlas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ suggestions (where they go is set in config.js) -->
+<section class="fct-section" id="sugerencias">
+  <div class="fct-wrap fct-split fct-split-top">
+    <div class="fct-reveal">
+      <p class="fct-eyebrow">Sugerencias</p>
+      <h2>¿Qué le falta a Facturoso?</h2>
+      <p class="fct-lead">Una función que echas de menos, algo que no se entiende, un error que te has encontrado…
+        Lo que cuentes ayuda a decidir qué viene después.</p>
+      <ul class="fct-facts">
+        <li><b>Cuenta el problema, no solo la solución</b>Qué querías hacer y dónde te has atascado dice más que «falta un botón».</li>
+        <li><b>Si es un error, los pasos</b>Qué hiciste, qué esperabas que pasara y qué pasó en su lugar.</li>
+        <li><b>Una idea por mensaje</b>Así ninguna se queda sin mirar.</li>
+      </ul>
+    </div>
+    <form class="fct-card fct-form fct-reveal" id="fct-suggest" novalidate>
+      <!-- switched on by the script when config.js says where the messages go -->
+      <fieldset disabled>
+        <legend class="fct-sr">Enviar una sugerencia</legend>
+        <div class="fct-form-kind" role="radiogroup" aria-label="Tipo de mensaje">
+          <label><input type="radio" name="tipo" value="Una idea" checked><span>Una idea</span></label>
+          <label><input type="radio" name="tipo" value="Un error"><span>Un error</span></label>
+          <label><input type="radio" name="tipo" value="Otra cosa"><span>Otra cosa</span></label>
+        </div>
+        <label class="fct-form-field"><span>Tu mensaje</span>
+          <textarea name="mensaje" rows="7" maxlength="4000" required placeholder="Me gustaría que Facturoso…"></textarea>
+        </label>
+        <label class="fct-form-field"><span>Tu correo <small>(obligatorio, para poder responderte)</small></span>
+          <input type="email" name="email" autocomplete="email" required placeholder="nombre@ejemplo.com">
+        </label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+        <button type="submit" class="fct-btn">Enviar sugerencia</button>
+      </fieldset>
+      <p class="fct-note" id="fct-suggest-note" aria-live="polite">El buzón de sugerencias se abre muy pronto.</p>
+      <noscript><p class="fct-note">El formulario necesita JavaScript.</p></noscript>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================================ the other pages -->
+<section class="fct-next">
+  <div class="fct-wrap">
+    <p class="fct-eyebrow">Sigue por aquí</p>
+    <div class="fct-next-grid">
+      <a class="fct-next-card" href="index.html">
+        <span><b>El programa</b><small>Cómo funciona, y una demostración para probarlo.</small></span><i aria-hidden="true">→</i>
+      </a>
+      <a class="fct-next-card" href="plantillas.html">
+        <span><b>Plantillas</b><small>Los catorce diseños de factura y el editor para hacer el tuyo.</small></span><i aria-hidden="true">→</i>
+      </a>
+      <a class="fct-next-card" href="descargar.html">
+        <span><b>Descargar</b><small>Es gratis, para Windows y Mac. Tú decides si donas algo.</small></span><i aria-hidden="true">→</i>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="fct-foot">
+  <div class="fct-wrap fct-foot-in">
+    <img src="img/cokedrilo.png" width="160" height="97" loading="lazy" alt="Cokedrilo">
+    <p>Facturoso · un programa de Jorge Sarría</p>
+    <nav class="fct-foot-nav" aria-label="Páginas, al pie">
+      <a href="index.html">El programa</a>
+      <a href="plantillas.html">Plantillas</a>
+      <a href="descargar.html">Descargar</a>
+      <a href="donaciones.html">Donaciones y sugerencias</a>
+    </nav>
+    <a class="fct-back" href="../" data-fct-link="softwareUrl"><span aria-hidden="true">←</span> Más software</a>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
